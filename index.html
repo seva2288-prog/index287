@@ -1,0 +1,3819 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Тотал-Апп 20.5</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: #0b0e14;
+      color: #e0e0e0;
+      height: 100vh;
+      overflow: hidden;
+      user-select: none;
+    }
+    body.light {
+      background: #f0f2f5;
+      color: #1a1a1a;
+    }
+    body.light .app-wrapper {
+      background: #f0f2f5;
+    }
+    body.light .header {
+      background: #f0f2f5;
+    }
+    body.light .screen {
+      background: #f0f2f5;
+    }
+    body.light .swipe-indicator {
+      background: #f0f2f5;
+    }
+    body.light .period-buttons button {
+      border-color: #d0d5dd;
+      color: #555;
+    }
+    body.light .period-buttons button.active {
+      background: #f7931a;
+      color: #000;
+      border-color: #f7931a;
+    }
+    body.light .input-row .field input,
+    body.light .timer-row,
+    body.light .forecast-card,
+    body.light .advice-box,
+    body.light .match-name-input,
+    body.light .history-item,
+    body.light .stats-card,
+    body.light .chart-container,
+    body.light .modal-box,
+    body.light .history-filters button,
+    body.light .expected-total,
+    body.light .bk-row,
+    body.light .settings-card,
+    body.light .segments-block,
+    body.light .checklist-modal,
+    body.light .analysis-modal,
+    body.light .virtual-bk-box,
+    body.light .scenario-box,
+    body.light .recommended-line-box,
+    body.light .verdict-box {
+      background: #ffffff;
+      color: #1a1a1a;
+    }
+    body.light .timer-actions button {
+      background: #d0d5dd;
+      color: #1a1a1a;
+    }
+    body.light .history-filters button {
+      border-color: #d0d5dd;
+      color: #555;
+    }
+    body.light .history-filters button.active {
+      background: #f7931a;
+      color: #000;
+      border-color: #f7931a;
+    }
+    body.light .history-actions button {
+      background: #d0d5dd;
+      color: #1a1a1a;
+    }
+    body.light .history-actions button.danger {
+      background: #fde8e8;
+      color: #b33c3c;
+    }
+    body.light .modal-box select,
+    body.light .modal-box input {
+      background: #e8ecf1;
+      color: #1a1a1a;
+    }
+    body.light .settings-card input,
+    body.light .settings-card select {
+      background: #e8ecf1;
+      color: #1a1a1a;
+    }
+    body.light .segments-block input {
+      background: #e8ecf1;
+      color: #1a1a1a;
+    }
+    body.light .segments-block .save-status {
+      color: #155724;
+    }
+    body.light .checklist-modal {
+      background: #ffffff !important;
+    }
+    body.light .analysis-modal {
+      background: #ffffff !important;
+    }
+    body.light .checklist-item {
+      border-color: #d0d5dd;
+    }
+    body.light .analysis-item {
+      border-color: #d0d5dd;
+    }
+    body.light .virtual-bk-box .bk-comparison {
+      background: #f0f2f5;
+    }
+    body.light .scenario-item {
+      border-color: #d0d5dd;
+    }
+    body.light .recommended-line-box {
+      border-color: #d0d5dd;
+    }
+    body.light .verdict-box {
+      border-color: #d0d5dd;
+    }
+    .app-wrapper {
+      max-width: 480px;
+      margin: 0 auto;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #0b0e14;
+      position: relative;
+      overflow: hidden;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px 6px 16px;
+      background: #0b0e14;
+      z-index: 10;
+      flex-shrink: 0;
+    }
+    .header h1 {
+      font-size: 20px;
+      color: #f7931a;
+      font-weight: 700;
+    }
+    .header-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .header-actions button {
+      background: none;
+      border: none;
+      color: #aaa;
+      font-size: 22px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .header-actions button:active {
+      transform: scale(0.9);
+    }
+    .header-actions .theme-btn {
+      font-size: 24px;
+    }
+    .screens-container {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+      touch-action: pan-y;
+    }
+    .screen {
+      min-width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      padding: 8px 14px 70px 14px;
+      background: #0b0e14;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+    .screen::-webkit-scrollbar {
+      width: 2px;
+    }
+    .screen::-webkit-scrollbar-thumb {
+      background: #2a3140;
+      border-radius: 4px;
+    }
+    .period-buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 2px 0 4px 0;
+    }
+    .period-buttons button {
+      padding: 10px 0;
+      border-radius: 20px;
+      border: 1px solid #2a3140;
+      background: transparent;
+      color: #aaa;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      position: relative;
+    }
+    .period-buttons button.active {
+      background: #f7931a;
+      color: #000;
+      border-color: #f7931a;
+      transform: scale(1.02);
+    }
+    .period-buttons button:active {
+      transform: scale(0.96);
+    }
+    .period-buttons button .saved-dot {
+      display: none;
+      width: 8px;
+      height: 8px;
+      background: #2ecc71;
+      border-radius: 50%;
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      box-shadow: 0 0 6px #2ecc71;
+    }
+    .period-buttons button .saved-dot.show {
+      display: block;
+    }
+    .half-button-wrap {
+      margin: 4px 0 4px 0;
+    }
+    .half-button-wrap button {
+      width: 100%;
+      padding: 12px 0;
+      border-radius: 20px;
+      border: 1px solid #2a3140;
+      background: transparent;
+      color: #aaa;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      letter-spacing: 1px;
+    }
+    .half-button-wrap button.active {
+      background: #f7931a;
+      color: #000;
+      border-color: #f7931a;
+      transform: scale(1.01);
+    }
+    .half-button-wrap button:active {
+      transform: scale(0.96);
+    }
+    .live-button-wrap {
+      margin: 4px 0 6px 0;
+    }
+    .live-button-wrap button {
+      width: 100%;
+      padding: 12px 0;
+      border-radius: 20px;
+      border: 1px solid #2a3140;
+      background: transparent;
+      color: #aaa;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      letter-spacing: 1px;
+    }
+    .live-button-wrap button.active {
+      background: #f7931a;
+      color: #000;
+      border-color: #f7931a;
+      transform: scale(1.01);
+    }
+    .live-button-wrap button:active {
+      transform: scale(0.96);
+    }
+    .input-row {
+      display: flex;
+      gap: 10px;
+      margin: 4px 0;
+    }
+    .input-row .field {
+      flex: 1;
+    }
+    .input-row .field label {
+      font-size: 11px;
+      color: #888;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .input-row .field input {
+      width: 100%;
+      padding: 12px 10px;
+      border-radius: 12px;
+      border: none;
+      background: #1a1f2a;
+      color: #fff;
+      font-size: 18px;
+      text-align: center;
+    }
+    .timer-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 6px 0 4px 0;
+      background: #1a1f2a;
+      padding: 12px 14px;
+      border-radius: 16px;
+    }
+    .timer-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .timer-top .time {
+      font-size: 44px;
+      font-weight: 700;
+      color: #f7931a;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+    .timer-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .timer-actions button {
+      padding: 12px 0;
+      border-radius: 12px;
+      border: none;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #2a3140;
+      color: #fff;
+    }
+    .timer-actions button:active {
+      transform: scale(0.95);
+    }
+    .timer-actions button.start {
+      background: #2ecc71;
+      color: #000;
+    }
+    .timer-actions button.pause {
+      background: #f1c40f;
+      color: #000;
+    }
+    .timer-actions button.reset {
+      background: #e74c3c;
+      color: #fff;
+    }
+    .calc-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      border: none;
+      background: #f7931a;
+      color: #000;
+      font-weight: 700;
+      font-size: 17px;
+      cursor: pointer;
+      margin: 4px 0 2px 0;
+    }
+    .calc-btn:active {
+      transform: scale(0.97);
+    }
+    .calc-btn.calculated {
+      background: #2ecc71;
+      color: #000;
+    }
+    .calc-btn.error {
+      background: #e74c3c;
+      color: #fff;
+    }
+    .forecast-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 8px 0 4px 0;
+    }
+    .forecast-card {
+      background: #1a1f2a;
+      padding: 8px 4px;
+      border-radius: 14px;
+      text-align: center;
+    }
+    .forecast-card .label {
+      font-size: 9px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .forecast-card .value {
+      font-size: 22px;
+      font-weight: 700;
+      color: #f7931a;
+      margin-top: 2px;
+    }
+    .expected-total {
+      background: #1a1f2a;
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin: 4px 0 6px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 600;
+      border-left: 6px solid #f7931a;
+    }
+    .expected-total .label {
+      color: #888;
+      font-weight: 400;
+    }
+    .expected-total .value {
+      color: #f7931a;
+      font-weight: 700;
+      font-size: 20px;
+    }
+    .expected-total .comment {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 2px 12px;
+      border-radius: 20px;
+      margin-left: 8px;
+    }
+    .expected-total .comment.green {
+      background: #1a3a1a;
+      color: #2ecc71;
+    }
+    .expected-total .comment.red {
+      background: #3a1a1a;
+      color: #e74c3c;
+    }
+    .expected-total .comment.yellow {
+      background: #3a3a1a;
+      color: #f1c40f;
+    }
+    body.light .expected-total .comment.green {
+      background: #d4edda;
+      color: #155724;
+    }
+    body.light .expected-total .comment.red {
+      background: #f8d7da;
+      color: #721c24;
+    }
+    body.light .expected-total .comment.yellow {
+      background: #fff3cd;
+      color: #856404;
+    }
+    .bk-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: #1a1f2a;
+      padding: 8px 14px;
+      border-radius: 14px;
+      margin: 2px 0 6px 0;
+    }
+    .bk-row label {
+      font-size: 12px;
+      color: #888;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .bk-row input {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: none;
+      background: #2a3140;
+      color: #fff;
+      font-size: 16px;
+      text-align: center;
+      min-width: 60px;
+    }
+    .bk-row .bk-comment {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .bk-row .bk-comment.green {
+      background: #1a3a1a;
+      color: #2ecc71;
+    }
+    .bk-row .bk-comment.red {
+      background: #3a1a1a;
+      color: #e74c3c;
+    }
+    .bk-row .bk-comment.yellow {
+      background: #3a3a1a;
+      color: #f1c40f;
+    }
+    body.light .bk-row .bk-comment.green {
+      background: #d4edda;
+      color: #155724;
+    }
+    body.light .bk-row .bk-comment.red {
+      background: #f8d7da;
+      color: #721c24;
+    }
+    body.light .bk-row .bk-comment.yellow {
+      background: #fff3cd;
+      color: #856404;
+    }
+    .advice-box {
+      background: #1a1f2a;
+      padding: 14px 16px;
+      border-radius: 16px;
+      margin: 6px 0 8px 0;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 700;
+      border-left: 6px solid #f7931a;
+    }
+    .advice-box.good {
+      border-left-color: #2ecc71;
+      color: #2ecc71;
+    }
+    .advice-box.bad {
+      border-left-color: #e74c3c;
+      color: #e74c3c;
+    }
+    .advice-box.wait {
+      border-left-color: #f1c40f;
+      color: #f1c40f;
+    }
+    .save-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 16px;
+      border: none;
+      background: #f7931a;
+      color: #000;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 4px 0;
+    }
+    .save-btn:active {
+      transform: scale(0.97);
+    }
+    .save-btn.disabled {
+      background: #2a3140;
+      color: #555;
+      cursor: not-allowed;
+    }
+    .match-name-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: none;
+      background: #1a1f2a;
+      color: #fff;
+      font-size: 14px;
+      margin: 2px 0 4px 0;
+    }
+    .match-name-input::placeholder {
+      color: #555;
+    }
+    .confidence-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #1a1f2a;
+      padding: 10px 14px;
+      border-radius: 14px;
+      margin: 4px 0 6px 0;
+    }
+    .confidence-row .label {
+      font-size: 13px;
+      color: #888;
+      font-weight: 600;
+    }
+    .confidence-row .value {
+      font-size: 18px;
+      font-weight: 700;
+      color: #f7931a;
+    }
+    .confidence-row .bar-wrap {
+      flex: 1;
+      height: 8px;
+      background: #2a3140;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .confidence-row .bar-wrap .fill {
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.3s;
+      background: #f7931a;
+    }
+    .confidence-row .bar-wrap .fill.good {
+      background: #2ecc71;
+    }
+    .confidence-row .bar-wrap .fill.bad {
+      background: #e74c3c;
+    }
+    .confidence-row .bar-wrap .fill.mid {
+      background: #f1c40f;
+    }
+    .formula-detail {
+      background: #1a1f2a;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin: 4px 0 6px 0;
+      font-size: 12px;
+      color: #888;
+      line-height: 1.6;
+    }
+    .formula-detail span {
+      color: #f7931a;
+      font-weight: 600;
+    }
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 2px 0 6px 0;
+    }
+    .history-header h2 {
+      font-size: 18px;
+      color: #f7931a;
+    }
+    .history-header .back-btn {
+      background: none;
+      border: none;
+      color: #f7931a;
+      font-size: 28px;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+    .history-header .clear-btn {
+      background: #5a1a1a;
+      color: #ff8a8a;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .history-filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 4px 0 10px 0;
+    }
+    .history-filters button {
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid #2a3140;
+      background: transparent;
+      color: #aaa;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .history-filters button.active {
+      background: #f7931a;
+      color: #000;
+      border-color: #f7931a;
+    }
+    .history-filters button:active {
+      transform: scale(0.95);
+    }
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-bottom: 12px;
+    }
+    .history-item {
+      background: #1a1f2a;
+      padding: 10px 14px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .history-item:active {
+      background: #2a3140;
+    }
+    .history-item .left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .history-item .left .date {
+      color: #888;
+      font-size: 11px;
+    }
+    .history-item .right {
+      text-align: right;
+      font-weight: 600;
+    }
+    .history-item .right .win {
+      color: #2ecc71;
+    }
+    .history-item .right .loss {
+      color: #e74c3c;
+    }
+    .history-item .right .pending {
+      color: #f1c40f;
+    }
+    .history-item .tag {
+      background: #2a3140;
+      padding: 1px 10px;
+      border-radius: 20px;
+      font-size: 10px;
+      color: #aaa;
+      margin-left: 6px;
+    }
+    .history-actions {
+      display: flex;
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .history-actions button {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      border: none;
+      background: #2a3140;
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .history-actions button:active {
+      transform: scale(0.97);
+    }
+    .stats-header {
+      display: flex;
+      align-items: center;
+      margin: 2px 0 6px 0;
+    }
+    .stats-header .back-btn {
+      background: none;
+      border: none;
+      color: #f7931a;
+      font-size: 28px;
+      cursor: pointer;
+      padding: 0 4px;
+      margin-right: 8px;
+    }
+    .stats-header h2 {
+      font-size: 18px;
+      color: #f7931a;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 6px 0;
+    }
+    .stats-card {
+      background: #1a1f2a;
+      padding: 12px;
+      border-radius: 14px;
+      text-align: center;
+    }
+    .stats-card .num {
+      font-size: 28px;
+      font-weight: 700;
+      color: #f7931a;
+    }
+    .stats-card .label {
+      font-size: 11px;
+      color: #888;
+    }
+    .stats-card.full {
+      grid-column: span 2;
+    }
+    .chart-container {
+      background: #1a1f2a;
+      padding: 12px;
+      border-radius: 14px;
+      margin: 6px 0;
+    }
+    .chart-container .chart-title {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 6px;
+    }
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 50px;
+    }
+    .chart-bars .bar {
+      flex: 1;
+      min-width: 6px;
+      border-radius: 3px 3px 0 0;
+      background: #f7931a;
+    }
+    .chart-bars .bar.loss {
+      background: #e74c3c;
+    }
+    .stat-row {
+      background: #1a1f2a;
+      padding: 12px;
+      border-radius: 14px;
+      margin: 6px 0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+    .stat-row .label {
+      color: #888;
+    }
+    .stat-row .value {
+      color: #f7931a;
+      font-weight: 700;
+    }
+    .reset-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 16px;
+      border: none;
+      background: #2a3140;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 6px 0;
+    }
+    .reset-btn:active {
+      transform: scale(0.97);
+    }
+    .settings-header {
+      display: flex;
+      align-items: center;
+      margin: 2px 0 10px 0;
+    }
+    .settings-header .back-btn {
+      background: none;
+      border: none;
+      color: #f7931a;
+      font-size: 28px;
+      cursor: pointer;
+      padding: 0 4px;
+      margin-right: 8px;
+    }
+    .settings-header h2 {
+      font-size: 18px;
+      color: #f7931a;
+    }
+    .settings-card {
+      background: #1a1f2a;
+      padding: 14px 16px;
+      border-radius: 14px;
+      margin: 6px 0;
+    }
+    .settings-card .setting-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+    .settings-card .setting-row:last-child {
+      margin-bottom: 0;
+    }
+    .settings-card .setting-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #f7931a;
+    }
+    .settings-card .setting-desc {
+      font-size: 12px;
+      color: #888;
+      line-height: 1.4;
+    }
+    .settings-card input,
+    .settings-card select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: none;
+      background: #2a3140;
+      color: #fff;
+      font-size: 15px;
+      margin-top: 4px;
+    }
+    .settings-card input[type="range"] {
+      padding: 0;
+      background: transparent;
+      accent-color: #f7931a;
+    }
+    .settings-card .range-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .settings-card .range-row input {
+      flex: 1;
+    }
+    .settings-card .range-row span {
+      font-size: 16px;
+      font-weight: 700;
+      color: #f7931a;
+      min-width: 50px;
+      text-align: right;
+    }
+    .settings-card .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .settings-card .toggle-row label {
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .settings-card .toggle-row select {
+      width: auto;
+      min-width: 100px;
+      padding: 6px 12px;
+      font-size: 14px;
+    }
+    .settings-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .settings-actions button {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .settings-actions button:active {
+      transform: scale(0.97);
+    }
+    .settings-actions .save-btn-setting {
+      background: #f7931a;
+      color: #000;
+    }
+    .settings-actions .reset-btn-setting {
+      background: #2a3140;
+      color: #fff;
+    }
+    body.light .settings-actions .reset-btn-setting {
+      background: #d0d5dd;
+      color: #1a1a1a;
+    }
+    .swipe-indicator {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 6px 0 10px 0;
+      background: #0b0e14;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 5;
+    }
+    .swipe-indicator .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2a3140;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .swipe-indicator .dot.active {
+      background: #f7931a;
+      width: 24px;
+      border-radius: 6px;
+    }
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal-overlay.show {
+      display: flex;
+    }
+    .modal-box {
+      background: #1a1f2a;
+      padding: 24px;
+      border-radius: 24px;
+      max-width: 360px;
+      width: 100%;
+    }
+    .modal-box h3 {
+      color: #f7931a;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .modal-box label {
+      font-size: 13px;
+      color: #aaa;
+      display: block;
+      margin: 8px 0 2px 0;
+    }
+    .modal-box select,
+    .modal-box input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 12px;
+      border: none;
+      background: #2a3140;
+      color: #fff;
+      font-size: 15px;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .modal-actions button {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .modal-actions .save {
+      background: #f7931a;
+      color: #000;
+    }
+    .modal-actions .cancel {
+      background: #2a3140;
+      color: #fff;
+    }
+    .text-muted {
+      color: #555;
+    }
+    .text-center {
+      text-align: center;
+    }
+    .segments-block {
+      background: #1a1f2a;
+      padding: 12px;
+      border-radius: 14px;
+      margin: 6px 0;
+    }
+    .segments-block .segments-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+    .segments-block .segments-grid div {
+      text-align: center;
+    }
+    .segments-block .segments-grid div .label {
+      font-size: 10px;
+      color: #888;
+    }
+    .segments-block .segments-grid input {
+      width: 100%;
+      padding: 8px 2px;
+      border-radius: 8px;
+      border: none;
+      background: #2a3140;
+      color: #fff;
+      text-align: center;
+      font-size: 16px;
+    }
+    .segments-block .segments-bottom {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .segments-block .segments-bottom .diff-block {
+      flex: 1;
+      min-width: 80px;
+    }
+    .segments-block .segments-bottom .diff-block .label {
+      font-size: 10px;
+      color: #888;
+      text-align: center;
+    }
+    .segments-block .segments-bottom .diff-block input {
+      width: 100%;
+      padding: 8px 2px;
+      border-radius: 8px;
+      border: none;
+      background: #2a3140;
+      color: #fff;
+      text-align: center;
+      font-size: 16px;
+    }
+    .segments-block .segments-bottom .total-display {
+      flex: 0.5;
+      min-width: 60px;
+      text-align: center;
+      background: #2a3140;
+      padding: 8px 2px;
+      border-radius: 8px;
+    }
+    .segments-block .segments-bottom .total-display .label {
+      font-size: 10px;
+      color: #888;
+    }
+    .segments-block .segments-bottom .total-display .value {
+      font-size: 18px;
+      font-weight: 700;
+      color: #f7931a;
+    }
+    .segments-block .segments-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .segments-block .segments-actions button {
+      flex: 1;
+      padding: 8px 0;
+      border-radius: 10px;
+      border: none;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .segments-block .segments-actions button:active {
+      transform: scale(0.95);
+    }
+    .segments-block .segments-actions .btn-save {
+      background: #2ecc71;
+      color: #000;
+    }
+    .segments-block .segments-actions .btn-clear {
+      background: #e74c3c;
+      color: #fff;
+    }
+    .segments-block .segments-actions .btn-clear-all {
+      background: #5a1a1a;
+      color: #ff8a8a;
+    }
+    .segments-block .save-status {
+      font-size: 12px;
+      color: #2ecc71;
+      text-align: center;
+      margin-top: 4px;
+      min-height: 20px;
+    }
+    body.light .segments-block .segments-bottom .total-display {
+      background: #e8ecf1;
+    }
+    body.light .segments-block .segments-actions .btn-clear-all {
+      background: #fde8e8;
+      color: #b33c3c;
+    }
+
+    /* ===== ИТОГОВЫЙ ВЕРДИКТ ===== */
+    .verdict-box {
+      background: #1a1f2a;
+      padding: 14px 16px;
+      border-radius: 14px;
+      margin: 6px 0 8px 0;
+      border-left: 6px solid #f7931a;
+      text-align: center;
+    }
+    .verdict-box .verdict-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .verdict-box .verdict-status {
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .verdict-box .verdict-status.green {
+      color: #2ecc71;
+    }
+    .verdict-box .verdict-status.yellow {
+      color: #f1c40f;
+    }
+    .verdict-box .verdict-status.red {
+      color: #e74c3c;
+    }
+    .verdict-box .verdict-sub {
+      font-size: 13px;
+      color: #888;
+      margin-top: 2px;
+    }
+    .verdict-box .verdict-details {
+      font-size: 12px;
+      color: #888;
+      margin-top: 4px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .verdict-box .verdict-details span {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .verdict-box .verdict-details .dot-green {
+      background: #1a3a1a;
+      color: #2ecc71;
+    }
+    .verdict-box .verdict-details .dot-yellow {
+      background: #3a3a1a;
+      color: #f1c40f;
+    }
+    .verdict-box .verdict-details .dot-red {
+      background: #3a1a1a;
+      color: #e74c3c;
+    }
+    body.light .verdict-box .verdict-details .dot-green {
+      background: #d4edda;
+      color: #155724;
+    }
+    body.light .verdict-box .verdict-details .dot-yellow {
+      background: #fff3cd;
+      color: #856404;
+    }
+    body.light .verdict-box .verdict-details .dot-red {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    /* ===== СЦЕНАРНЫЙ АНАЛИЗ ===== */
+    .scenario-box {
+      background: #1a1f2a;
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin: 4px 0 6px 0;
+      border-left: 6px solid #f7931a;
+    }
+    .scenario-box .scenario-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f7931a;
+      margin-bottom: 6px;
+    }
+    .scenario-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid #2a3140;
+      font-size: 13px;
+    }
+    .scenario-item:last-child {
+      border-bottom: none;
+    }
+    .scenario-item .scenario-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .scenario-item .scenario-value {
+      font-weight: 600;
+    }
+    .scenario-item .scenario-value.green {
+      color: #2ecc71;
+    }
+    .scenario-item .scenario-value.red {
+      color: #e74c3c;
+    }
+    .scenario-item .scenario-value.yellow {
+      color: #f1c40f;
+    }
+    .scenario-verdict {
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      background: #1a2a1a;
+      border-left: 6px solid #2ecc71;
+    }
+    .scenario-verdict.warning {
+      background: #2a2a1a;
+      border-left-color: #f1c40f;
+    }
+    .scenario-verdict.danger {
+      background: #2a1a1a;
+      border-left-color: #e74c3c;
+    }
+    body.light .scenario-item {
+      border-color: #d0d5dd;
+    }
+    body.light .scenario-verdict {
+      background: #d4edda;
+    }
+    body.light .scenario-verdict.warning {
+      background: #fff3cd;
+    }
+    body.light .scenario-verdict.danger {
+      background: #f8d7da;
+    }
+
+    /* ===== РЕКОМЕНДУЕМАЯ ЛИНИЯ БК ===== */
+    .recommended-line-box {
+      background: #1a1f2a;
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin: 4px 0 6px 0;
+      border-left: 6px solid #f7931a;
+    }
+    .recommended-line-box .rl-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f7931a;
+      margin-bottom: 6px;
+    }
+    .recommended-line-box .rl-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+      font-size: 14px;
+    }
+    .recommended-line-box .rl-row .label {
+      color: #888;
+    }
+    .recommended-line-box .rl-row .value {
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .recommended-line-box .rl-row .value.green {
+      color: #2ecc71;
+    }
+    .recommended-line-box .rl-row .value.red {
+      color: #e74c3c;
+    }
+    .recommended-line-box .rl-row .value.yellow {
+      color: #f1c40f;
+    }
+    .recommended-line-box .rl-status {
+      margin-top: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      background: #1a2a1a;
+      border-left: 6px solid #2ecc71;
+    }
+    .recommended-line-box .rl-status.warning {
+      background: #2a2a1a;
+      border-left-color: #f1c40f;
+    }
+    .recommended-line-box .rl-status.danger {
+      background: #2a1a1a;
+      border-left-color: #e74c3c;
+    }
+    body.light .recommended-line-box .rl-status {
+      background: #d4edda;
+    }
+    body.light .recommended-line-box .rl-status.warning {
+      background: #fff3cd;
+    }
+    body.light .recommended-line-box .rl-status.danger {
+      background: #f8d7da;
+    }
+
+    /* ===== ВИРТУАЛЬНЫЙ БУКМЕКЕР ===== */
+    .virtual-bk-box {
+      background: #1a1f2a;
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin: 4px 0 6px 0;
+      border-left: 6px solid #f7931a;
+    }
+    .virtual-bk-box .bk-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f7931a;
+      margin-bottom: 6px;
+    }
+    .virtual-bk-box .bk-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      font-size: 14px;
+      border-bottom: 1px solid #2a3140;
+    }
+    .virtual-bk-box .bk-row:last-child {
+      border-bottom: none;
+    }
+    .virtual-bk-box .bk-row .label {
+      color: #888;
+    }
+    .virtual-bk-box .bk-row .value {
+      font-weight: 600;
+    }
+    .virtual-bk-box .bk-row .value.green {
+      color: #2ecc71;
+    }
+    .virtual-bk-box .bk-row .value.red {
+      color: #e74c3c;
+    }
+    .virtual-bk-box .bk-row .value.yellow {
+      color: #f1c40f;
+    }
+    .virtual-bk-box .bk-comparison {
+      background: #1a2a1a;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-top: 6px;
+      border-left: 6px solid #2ecc71;
+    }
+    .virtual-bk-box .bk-comparison.warning {
+      background: #2a2a1a;
+      border-left-color: #f1c40f;
+    }
+    .virtual-bk-box .bk-comparison.danger {
+      background: #2a1a1a;
+      border-left-color: #e74c3c;
+    }
+    .virtual-bk-box .bk-comparison .comp-text {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .virtual-bk-box .bk-comparison .comp-text .highlight {
+      color: #f7931a;
+    }
+    body.light .virtual-bk-box .bk-row {
+      border-color: #d0d5dd;
+    }
+    body.light .virtual-bk-box .bk-comparison {
+      background: #d4edda;
+    }
+    body.light .virtual-bk-box .bk-comparison.warning {
+      background: #fff3cd;
+    }
+    body.light .virtual-bk-box .bk-comparison.danger {
+      background: #f8d7da;
+    }
+
+    /* ===== ЧЕК-ЛИСТ ===== */
+    .checklist-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+    .checklist-overlay.show {
+      display: flex;
+    }
+    .checklist-modal {
+      background: #1a1f2a;
+      padding: 24px;
+      border-radius: 24px;
+      max-width: 420px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .checklist-modal h3 {
+      color: #f7931a;
+      font-size: 20px;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+    .checklist-modal .subtitle {
+      font-size: 13px;
+      color: #888;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #2a3140;
+    }
+    .checklist-item:last-child {
+      border-bottom: none;
+    }
+    .checklist-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      margin-top: 2px;
+      accent-color: #f7931a;
+      cursor: pointer;
+    }
+    .checklist-item .item-text {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .checklist-item .item-text .highlight {
+      color: #f7931a;
+      font-weight: 600;
+    }
+    .checklist-item .item-text .danger {
+      color: #e74c3c;
+      font-weight: 600;
+    }
+    .checklist-item .item-text .success {
+      color: #2ecc71;
+      font-weight: 600;
+    }
+    .checklist-summary {
+      background: #1a2a1a;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin: 12px 0;
+      border-left: 6px solid #2ecc71;
+    }
+    .checklist-summary.warning {
+      background: #2a2a1a;
+      border-left-color: #f1c40f;
+    }
+    .checklist-summary.danger {
+      background: #2a1a1a;
+      border-left-color: #e74c3c;
+    }
+    .checklist-summary .summary-label {
+      font-size: 12px;
+      color: #888;
+    }
+    .checklist-summary .summary-value {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .checklist-summary .summary-value.green {
+      color: #2ecc71;
+    }
+    .checklist-summary .summary-value.yellow {
+      color: #f1c40f;
+    }
+    .checklist-summary .summary-value.red {
+      color: #e74c3c;
+    }
+    .checklist-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .checklist-actions button {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .checklist-actions button:active {
+      transform: scale(0.97);
+    }
+    .checklist-actions .btn-confirm {
+      background: #f7931a;
+      color: #000;
+    }
+    .checklist-actions .btn-confirm:disabled {
+      background: #2a3140;
+      color: #555;
+      cursor: not-allowed;
+    }
+    .checklist-actions .btn-skip {
+      background: #2a3140;
+      color: #fff;
+    }
+    body.light .checklist-actions .btn-skip {
+      background: #d0d5dd;
+      color: #1a1a1a;
+    }
+    body.light .checklist-item {
+      border-color: #d0d5dd;
+    }
+    body.light .checklist-summary {
+      background: #d4edda;
+    }
+    body.light .checklist-summary.warning {
+      background: #fff3cd;
+    }
+    body.light .checklist-summary.danger {
+      background: #f8d7da;
+    }
+
+    /* ===== АНАЛИЗ ===== */
+    .analysis-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      padding: 20px;
+    }
+    .analysis-overlay.show {
+      display: flex;
+    }
+    .analysis-modal {
+      background: #1a1f2a;
+      padding: 24px;
+      border-radius: 24px;
+      max-width: 420px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .analysis-modal h3 {
+      color: #e74c3c;
+      font-size: 20px;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+    .analysis-modal .subtitle {
+      font-size: 13px;
+      color: #888;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .analysis-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #2a3140;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .analysis-item:last-child {
+      border-bottom: none;
+    }
+    .analysis-item .icon {
+      font-size: 20px;
+      min-width: 30px;
+      text-align: center;
+    }
+    .analysis-item .text .highlight {
+      color: #f7931a;
+      font-weight: 600;
+    }
+    .analysis-item .text .danger {
+      color: #e74c3c;
+      font-weight: 600;
+    }
+    .analysis-item .text .success {
+      color: #2ecc71;
+      font-weight: 600;
+    }
+    .analysis-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .analysis-actions button {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .analysis-actions button:active {
+      transform: scale(0.97);
+    }
+    .analysis-actions .btn-ok {
+      background: #f7931a;
+      color: #000;
+    }
+    body.light .analysis-item {
+      border-color: #d0d5dd;
+    }
+  </style>
+</head>
+<body>
+  <div id="appScreen" class="app-wrapper">
+    <div class="header">
+      <h1>🧠 Тотал-Апп 20.5</h1>
+      <div class="header-actions">
+        <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+        <button onclick="exportData()" title="Экспорт">📤</button>
+      </div>
+    </div>
+    <div class="screens-container" id="screensContainer">
+      <div class="screen" id="screenMatch">
+        <div class="period-buttons" id="periodButtons">
+          <button data-period="1" onclick="setPeriod('1', this)">1-я <span class="saved-dot" id="dot1"></span></button>
+          <button data-period="2" class="active" onclick="setPeriod('2', this)">2-я <span class="saved-dot" id="dot2"></span></button>
+          <button data-period="3" onclick="setPeriod('3', this)">3-я <span class="saved-dot" id="dot3"></span></button>
+          <button data-period="4" onclick="setPeriod('4', this)">4-я <span class="saved-dot" id="dot4"></span></button>
+        </div>
+        <div class="half-button-wrap">
+          <button data-period="half" onclick="setPeriod('half', this)">🏀 2-я половина</button>
+        </div>
+        <div class="live-button-wrap">
+          <button data-period="live" onclick="setPeriod('live', this)">⚡ Live (по минутам)</button>
+        </div>
+        <div class="segments-block" id="segmentsBlock">
+          <div class="segments-grid">
+            <div><div class="label">0–2</div><input type="number" id="s0" placeholder="0" /></div>
+            <div><div class="label">2–4</div><input type="number" id="s2" placeholder="0" /></div>
+            <div><div class="label">4–6</div><input type="number" id="s4" placeholder="0" /></div>
+            <div><div class="label">6–8</div><input type="number" id="s6" placeholder="0" /></div>
+            <div><div class="label">8–10</div><input type="number" id="s8" placeholder="0" /></div>
+          </div>
+          <div class="segments-bottom">
+            <div class="diff-block">
+              <div class="label">⚖️ Разница</div>
+              <input type="number" id="diff" placeholder="0" />
+            </div>
+            <div class="total-display">
+              <div class="label">📈 Итого</div>
+              <div class="value" id="totalScoreDisplay">0</div>
+            </div>
+          </div>
+          <div class="segments-actions">
+            <button class="btn-save" onclick="saveSegments()">💾 Записать</button>
+            <button class="btn-clear" onclick="clearCurrentSegment()">🗑️ Очистить</button>
+            <button class="btn-clear-all" onclick="clearAllSegments()">🧹 Очистить всё</button>
+          </div>
+          <div class="save-status" id="saveStatus"></div>
+        </div>
+        <div class="timer-row">
+          <div class="timer-top">
+            <div class="time" id="timerDisplay">10:00</div>
+          </div>
+          <div class="timer-actions">
+            <button class="start" onclick="startTimer()">▶ Старт</button>
+            <button class="pause" onclick="pauseTimer()">⏸ Пауза</button>
+            <button class="reset" onclick="resetTimer()">⟳ Сброс</button>
+          </div>
+        </div>
+        <button class="calc-btn" onclick="handleCalculate()">⚡ Рассчитать</button>
+
+        <div class="forecast-grid">
+          <div class="forecast-card"><div class="label">До конца</div><div class="value" id="forecastCurrent">--</div></div>
+          <div class="forecast-card"><div class="label">След. четв.</div><div class="value" id="forecastNext">--</div></div>
+          <div class="forecast-card"><div class="label">2-я пол.</div><div class="value" id="forecastHalf">--</div></div>
+          <div class="forecast-card"><div class="label">Матч</div><div class="value" id="forecastMatch">--</div></div>
+        </div>
+
+        <div class="expected-total" id="expectedTotal">
+          <span class="label">📊 Ожидаемый тотал:</span>
+          <span style="display:flex; align-items:center; gap:8px;">
+            <span class="value" id="totalValue">--</span>
+            <span class="comment" id="totalComment"></span>
+          </span>
+        </div>
+
+        <div class="bk-row">
+          <label>📈 Линия БК:</label>
+          <input type="number" id="bkLine" placeholder="Например: 43.5" step="0.5" />
+          <span class="bk-comment" id="bkComment">—</span>
+        </div>
+
+        <!-- ===== РЕКОМЕНДУЕМАЯ ЛИНИЯ БК ===== -->
+        <div class="recommended-line-box" id="recommendedLineBox">
+          <div class="rl-title">🎯 Рекомендуемая линия БК</div>
+          <div class="rl-row">
+            <span class="label">Для безопасной ставки ищите:</span>
+            <span class="value" id="rlValue">--</span>
+          </div>
+          <div class="rl-row">
+            <span class="label">Текущая линия БК:</span>
+            <span class="value" id="rlCurrent">--</span>
+          </div>
+          <div class="rl-status" id="rlStatus">
+            ⏳ Введите данные для расчёта
+          </div>
+        </div>
+
+        <!-- ===== ВИРТУАЛЬНЫЙ БУКМЕКЕР ===== -->
+        <div class="virtual-bk-box" id="virtualBkBox">
+          <div class="bk-title">🧠 Виртуальный букмекер</div>
+          <div class="bk-row">
+            <span class="label">📊 Наша линия:</span>
+            <span class="value" id="ourLine">--</span>
+          </div>
+          <div class="bk-row">
+            <span class="label">📈 Линия БК:</span>
+            <span class="value" id="bkLineDisplay">--</span>
+          </div>
+          <div class="bk-row">
+            <span class="label">🔍 Разница:</span>
+            <span class="value" id="bkDiffDisplay">--</span>
+          </div>
+          <div class="bk-row">
+            <span class="label">📊 Маржа БК:</span>
+            <span class="value" id="bkMarginDisplay">--</span>
+          </div>
+          <div class="bk-row">
+            <span class="label">🎯 Индекс ошибки:</span>
+            <span class="value" id="bkErrorDisplay">--</span>
+          </div>
+          <div class="bk-comparison" id="bkComparison">
+            <div class="comp-text">⏳ Введите линию БК для сравнения</div>
+          </div>
+        </div>
+
+        <!-- ===== СЦЕНАРНЫЙ АНАЛИЗ ===== -->
+        <div class="scenario-box" id="scenarioBox">
+          <div class="scenario-title">🔮 Сценарный анализ</div>
+          <div class="scenario-item">
+            <span class="scenario-label">🔵 Оптимистичный (+15%)</span>
+            <span class="scenario-value green" id="scenarioOptimistic">--</span>
+          </div>
+          <div class="scenario-item">
+            <span class="scenario-label">🟢 Базовый</span>
+            <span class="scenario-value yellow" id="scenarioBase">--</span>
+          </div>
+          <div class="scenario-item">
+            <span class="scenario-label">🔴 Пессимистичный (-15%)</span>
+            <span class="scenario-value red" id="scenarioPessimistic">--</span>
+          </div>
+          <div class="scenario-verdict" id="scenarioVerdict">
+            ⏳ Введите данные для анализа
+          </div>
+        </div>
+
+        <!-- ===== ИТОГОВЫЙ ВЕРДИКТ ===== -->
+        <div class="verdict-box" id="verdictBox">
+          <div class="verdict-title">📊 Итоговый вердикт</div>
+          <div class="verdict-status yellow" id="verdictStatus">⏳ Ожидание данных</div>
+          <div class="verdict-sub" id="verdictSub">Введите данные для расчёта</div>
+          <div class="verdict-details" id="verdictDetails">
+            <span class="dot-yellow">Рек. линия: ⏳</span>
+            <span class="dot-yellow">Вирт. БК: ⏳</span>
+            <span class="dot-yellow">Сценарий: ⏳</span>
+          </div>
+        </div>
+
+        <div style="background:#1a1f2a; padding:10px 14px; border-radius:14px; margin:4px 0 6px 0;">
+          <div style="display:flex; justify-content:space-between; font-size:13px;">
+            <span style="color:#888;">📈 Тренд:</span>
+            <span id="trendDisplay" style="color:#f7931a; font-weight:700;">--</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:13px; margin-top:2px;">
+            <span style="color:#888;">📊 Стабильность:</span>
+            <span id="stabilityDisplay" style="color:#f7931a; font-weight:700;">--</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:13px; margin-top:2px;">
+            <span style="color:#888;">🎯 Сигнал:</span>
+            <span id="signalDisplay" style="color:#f7931a; font-weight:700;">--</span>
+          </div>
+        </div>
+
+        <div class="confidence-row">
+          <span class="label">🎯 Индекс доверия:</span>
+          <span class="value" id="confidenceValue">--%</span>
+          <div class="bar-wrap">
+            <div class="fill" id="confidenceFill" style="width:0%;"></div>
+          </div>
+        </div>
+
+        <div style="background:#1a2a1a; padding:10px 14px; border-radius:14px; margin:4px 0 6px 0; border-left:6px solid #2ecc71;" id="similarBetsBox">
+          <div style="display:flex; justify-content:space-between; font-size:13px;">
+            <span style="color:#888;">📊 Похожие ставки в вашей истории:</span>
+            <span id="similarBetsDisplay" style="color:#f7931a; font-weight:700;">--</span>
+          </div>
+        </div>
+
+        <div class="formula-detail" id="formulaDetail">
+          🧠 База: <span id="fBase">--</span> | 
+          Сред. темп: <span id="fTempo">--</span> | 
+          Тренд: <span id="fTrend">--</span> | 
+          Сила: <span id="fZ">--</span> |
+          Обуч: <span id="fLearn">--</span>
+        </div>
+        <div class="advice-box wait" id="adviceBox">⏳ Ожидание данных...</div>
+        <input class="match-name-input" id="matchName" placeholder="Название матча (необязательно)" />
+        <button class="save-btn" id="saveBtn" onclick="openChecklist()">💾 Сохранить ставку</button>
+        <input type="hidden" id="odds" value="1.85" />
+      </div>
+      <div class="screen" id="screenHistory">
+        <div class="history-header">
+          <button class="back-btn" onclick="goToScreen(0)">‹</button>
+          <h2>📜 История</h2>
+          <button class="clear-btn" onclick="clearHistory()">🗑️ Очистить</button>
+        </div>
+        <div class="history-filters" id="historyFilters">
+          <button class="active" data-filter="all" onclick="setFilter('all', this)">Все</button>
+          <button data-filter="tb" onclick="setFilter('tb', this)">ТБ</button>
+          <button data-filter="tm" onclick="setFilter('tm', this)">ТМ</button>
+          <button data-filter="win" onclick="setFilter('win', this)">✅</button>
+          <button data-filter="loss" onclick="setFilter('loss', this)">❌</button>
+          <button data-filter="pending" onclick="setFilter('pending', this)">⏳</button>
+        </div>
+        <div class="history-list" id="historyList"><div class="text-muted text-center" style="padding:20px 0;">Пока нет ставок</div></div>
+        <div class="history-actions">
+          <button onclick="exportData()">📤 Экспорт</button>
+          <button onclick="document.getElementById('importFile').click()">📥 Импорт</button>
+          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)" />
+        </div>
+      </div>
+      <div class="screen" id="screenStats">
+        <div class="stats-header">
+          <button class="back-btn" onclick="goToScreen(0)">‹</button>
+          <h2>📊 Статистика</h2>
+        </div>
+        <div class="stats-grid" id="statsGrid">
+          <div class="stats-card"><div class="num" id="statTotal">0</div><div class="label">Всего</div></div>
+          <div class="stats-card"><div class="num" id="statWinRate">0%</div><div class="label">% побед</div></div>
+          <div class="stats-card"><div class="num" id="statBalance">0</div><div class="label">Баланс</div></div>
+          <div class="stats-card"><div class="num" id="statROI">0%</div><div class="label">ROI</div></div>
+          <div class="stats-card full"><div class="num" id="statBest">-</div><div class="label">Лучшая ставка</div></div>
+        </div>
+        <div class="chart-container">
+          <div class="chart-title">📈 График баланса (последние 20)</div>
+          <div class="chart-bars" id="chartBars"></div>
+        </div>
+        <div class="stat-row"><span class="label">Лучшая четверть</span><span class="value" id="statBestQuarter">-</span></div>
+        <button class="reset-btn" onclick="resetAll()">🔄 Сбросить все данные</button>
+      </div>
+      <div class="screen" id="screenSettings">
+        <div class="settings-header">
+          <button class="back-btn" onclick="goToScreen(0)">‹</button>
+          <h2>⚙️ Настройки</h2>
+        </div>
+        <div class="settings-card">
+          <div class="setting-row">
+            <div class="setting-label">💰 Размер банка</div>
+            <div class="setting-desc">Общая сумма денег, которую вы готовы использовать для ставок.</div>
+            <input type="number" id="bankroll" step="100" min="0" placeholder="Например: 10000" />
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">🏀 Лига</div>
+            <div class="setting-desc">Выберите стиль игры для точной настройки алгоритма.</div>
+            <select id="league">
+              <option value="women">👩 Женский баскетбол (3.5)</option>
+              <option value="men">👨 Мужской баскетбол (4.0)</option>
+              <option value="youth">🧑 Молодёжь (3.2)</option>
+              <option value="student">🎓 Студенческий (3.8)</option>
+              <option value="custom">⚙️ Свои настройки</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">📊 Базовый темп</div>
+            <div class="setting-desc">Средняя скорость игры (очков в минуту).</div>
+            <input type="number" id="baseTempo" step="0.1" min="2.0" max="6.0" />
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">🎯 Порог силы сигнала</div>
+            <div class="setting-desc">Чем выше порог, тем реже будут сигналы ТБ/ТМ.</div>
+            <div class="range-row">
+              <input type="range" id="signalThreshold" min="0.5" max="3.0" step="0.1" />
+              <span id="signalThresholdValue">1.5</span>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">🧠 Самообучение</div>
+            <div class="toggle-row">
+              <label>Адаптировать под вашу историю</label>
+              <select id="enableLearning">
+                <option value="true">✅ Включено</option>
+                <option value="false">❌ Выключено</option>
+              </select>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">🔄 Авто-обновление</div>
+            <select id="updateInterval">
+              <option value="10">10 секунд</option>
+              <option value="30" selected>30 секунд</option>
+              <option value="60">60 секунд</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">📥 Тестовые данные при старте</div>
+            <div class="toggle-row">
+              <label>Показывать при запуске</label>
+              <select id="showTestData">
+                <option value="true">✅ Включено</option>
+                <option value="false">❌ Выключено</option>
+              </select>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">🧠 Виртуальный букмекер</div>
+            <div class="toggle-row">
+              <label>Показывать</label>
+              <select id="showVirtualBk">
+                <option value="true">✅ Да</option>
+                <option value="false">❌ Нет</option>
+              </select>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">🔮 Сценарный анализ</div>
+            <div class="toggle-row">
+              <label>Показывать</label>
+              <select id="showScenario">
+                <option value="true">✅ Да</option>
+                <option value="false">❌ Нет</option>
+              </select>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">🎯 Рекомендуемая линия БК</div>
+            <div class="toggle-row">
+              <label>Показывать</label>
+              <select id="showRecommendedLine">
+                <option value="true">✅ Да</option>
+                <option value="false">❌ Нет</option>
+              </select>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">📊 Итоговый вердикт</div>
+            <div class="toggle-row">
+              <label>Показывать</label>
+              <select id="showVerdict">
+                <option value="true">✅ Да</option>
+                <option value="false">❌ Нет</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="settings-actions">
+          <button class="save-btn-setting" onclick="saveSettings()">💾 Сохранить настройки</button>
+          <button class="reset-btn-setting" onclick="resetSettings()">🔄 Сбросить по умолчанию</button>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#555; text-align:center;" id="settingsStatus"></div>
+      </div>
+    </div>
+    <div class="swipe-indicator">
+      <div class="dot active" data-index="0"></div>
+      <div class="dot" data-index="1"></div>
+      <div class="dot" data-index="2"></div>
+      <div class="dot" data-index="3"></div>
+    </div>
+    <div class="modal-overlay" id="editModal">
+      <div class="modal-box">
+        <h3>✏️ Редактировать</h3>
+        <label>Исход</label>
+        <select id="editOutcome">
+          <option value="win">✅ Выиграла</option>
+          <option value="loss">❌ Проиграла</option>
+          <option value="pending">⏳ Неизвестно</option>
+        </select>
+        <label>Тег</label>
+        <input type="text" id="editTag" placeholder="Тег" />
+        <label>Коэффициент</label>
+        <input type="number" id="editOdds" step="0.01" placeholder="1.85" />
+        <div class="modal-actions">
+          <button class="save" onclick="saveEdit()">💾 Сохранить</button>
+          <button class="cancel" onclick="closeEdit()">❌ Отмена</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ЧЕК-ЛИСТ ===== -->
+    <div class="checklist-overlay" id="checklistOverlay">
+      <div class="checklist-modal">
+        <h3>⚠️ Проверка перед ставкой</h3>
+        <div class="subtitle">Подтвердите все пункты, чтобы сохранить ставку</div>
+        <div class="checklist-item">
+          <input type="checkbox" id="chk1" onchange="updateChecklist()" />
+          <div class="item-text">✅ Я проверил составы (нет <span class="highlight">травм лидеров</span>)</div>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="chk2" onchange="updateChecklist()" />
+          <div class="item-text">✅ Разница в счёте <span class="highlight" id="chkDiffText">< 20 очков</span></div>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="chk3" onchange="updateChecklist()" />
+          <div class="item-text">✅ Обе команды играют <span class="highlight">основным составом</span></div>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="chk4" onchange="updateChecklist()" />
+          <div class="item-text">✅ Матч не в конце сезона (нет риска <span class="highlight">«сушки»</span>)</div>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="chk5" onchange="updateChecklist()" />
+          <div class="item-text" id="chk5Text">✅ Ставка не превышает <span class="highlight">5% банка</span> (<span id="chk5Percent">--</span>)</div>
+        </div>
+        <div class="checklist-summary" id="checklistSummary">
+          <div class="summary-label">📊 Индекс доверия</div>
+          <div class="summary-value green" id="checklistConfidence">--%</div>
+        </div>
+        <div class="checklist-actions">
+          <button class="btn-confirm" id="checklistConfirm" onclick="confirmChecklist()">✅ Подтвердить и сохранить</button>
+          <button class="btn-skip" onclick="closeChecklist()">❌ Пропустить</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== АНАЛИЗ ===== -->
+    <div class="analysis-overlay" id="analysisOverlay">
+      <div class="analysis-modal">
+        <h3>🔍 Анализ проигрыша</h3>
+        <div class="subtitle">Разбор причин, чтобы вы не повторяли ошибок</div>
+        <div id="analysisContent">
+          <div class="analysis-item">
+            <div class="icon">📊</div>
+            <div class="text"><span class="highlight">Темп</span>: <span id="analysisTempo">--</span> (<span id="analysisTempoNorm">норма</span>)</div>
+          </div>
+          <div class="analysis-item">
+            <div class="icon">⚖️</div>
+            <div class="text"><span class="highlight">Разница</span>: <span id="analysisDiff">--</span> очков</div>
+          </div>
+          <div class="analysis-item">
+            <div class="icon">📈</div>
+            <div class="text"><span class="highlight">Тренд</span>: <span id="analysisTrend">--</span></div>
+          </div>
+          <div class="analysis-item">
+            <div class="icon">🎯</div>
+            <div class="text"><span class="highlight">Сигнал</span>: <span id="analysisSignal">--</span></div>
+          </div>
+          <div class="analysis-item">
+            <div class="icon">💡</div>
+            <div class="text"><span class="danger">Возможная причина</span>: <span id="analysisReason">--</span></div>
+          </div>
+          <div class="analysis-item">
+            <div class="icon">📌</div>
+            <div class="text"><span class="highlight">Рекомендация</span>: <span id="analysisRecommendation">--</span></div>
+          </div>
+        </div>
+        <div class="analysis-actions">
+          <button class="btn-ok" onclick="closeAnalysis()">✅ Понятно</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== ХРАНИЛИЩЕ =====
+    let bets = JSON.parse(localStorage.getItem('bets')) || [];
+    let currentFilter = 'all';
+    let editIndex = -1;
+    let currentPeriod = '2';
+    let timerInterval = null;
+    let secondsLeft = 600;
+    let updateCounter = 0;
+    let lastAdvice = null;
+
+    // ===== ДАННЫЕ ОБУЧЕНИЯ =====
+    let learningData = JSON.parse(localStorage.getItem('learningData')) || {
+      totalBets: 0,
+      wins: 0,
+      losses: 0,
+      tbWins: 0,
+      tbLosses: 0,
+      tmWins: 0,
+      tmLosses: 0,
+      thresholdOffset: 0,
+      baseOffset: 0,
+      adjustments: []
+    };
+
+    let quarterData = JSON.parse(localStorage.getItem('quarterData')) || {
+      '1': { s0: '', s2: '', s4: '', s6: '', s8: '', diff: '' },
+      '2': { s0: '', s2: '', s4: '', s6: '', s8: '', diff: '' },
+      '3': { s0: '', s2: '', s4: '', s6: '', s8: '', diff: '' },
+      '4': { s0: '', s2: '', s4: '', s6: '', s8: '', diff: '' },
+      'half': { s0: '', s2: '', s4: '', s6: '', s8: '', diff: '' },
+      'live': { s0: '', s2: '', s4: '', s6: '', s8: '', diff: '' }
+    };
+
+    let allScores = JSON.parse(localStorage.getItem('allScores')) || [];
+    let historyOutcomes = JSON.parse(localStorage.getItem('historyOutcomes')) || [];
+    let baseTempo = parseFloat(localStorage.getItem('baseTempo')) || 3.5;
+    let bankroll = parseFloat(localStorage.getItem('bankroll')) || 0;
+    let pendingAnalysisBet = null;
+
+    const LEAGUE_PRESETS = {
+      women: { base: 3.5, threshold: 1.5 },
+      men: { base: 4.0, threshold: 1.5 },
+      youth: { base: 3.2, threshold: 1.3 },
+      student: { base: 3.8, threshold: 1.4 },
+      custom: { base: 3.5, threshold: 1.5 }
+    };
+
+    const DEFAULT_SETTINGS = {
+      league: 'women',
+      signalThreshold: 1.5,
+      updateInterval: 30,
+      enableLearning: true,
+      showTestData: true,
+      showVirtualBk: true,
+      showScenario: true,
+      showRecommendedLine: true,
+      showVerdict: true
+    };
+    let settings = JSON.parse(localStorage.getItem('settings')) || { ...DEFAULT_SETTINGS };
+
+    // ===== ЗАГРУЗКА НАСТРОЕК =====
+    function loadSettings() {
+      document.getElementById('bankroll').value = bankroll || '';
+      document.getElementById('league').value = settings.league || 'women';
+      const preset = LEAGUE_PRESETS[settings.league] || LEAGUE_PRESETS.women;
+      document.getElementById('baseTempo').value = (settings.league === 'custom' ? baseTempo : preset.base).toFixed(1);
+      const threshold = settings.signalThreshold || preset.threshold;
+      document.getElementById('signalThreshold').value = threshold;
+      document.getElementById('signalThresholdValue').textContent = threshold.toFixed(1);
+      document.getElementById('updateInterval').value = settings.updateInterval || 30;
+      document.getElementById('enableLearning').value = settings.enableLearning ? 'true' : 'false';
+      document.getElementById('showTestData').value = settings.showTestData ? 'true' : 'false';
+      document.getElementById('showVirtualBk').value = settings.showVirtualBk ? 'true' : 'false';
+      document.getElementById('showScenario').value = settings.showScenario ? 'true' : 'false';
+      document.getElementById('showRecommendedLine').value = settings.showRecommendedLine ? 'true' : 'false';
+      document.getElementById('showVerdict').value = settings.showVerdict ? 'true' : 'false';
+    }
+
+    function saveSettings() {
+      const newBankroll = parseFloat(document.getElementById('bankroll').value);
+      if (!isNaN(newBankroll) && newBankroll >= 0) {
+        bankroll = newBankroll;
+        localStorage.setItem('bankroll', bankroll);
+      }
+
+      settings.league = document.getElementById('league').value;
+      const manualBase = parseFloat(document.getElementById('baseTempo').value);
+      if (!isNaN(manualBase) && manualBase > 0) {
+        baseTempo = manualBase;
+        localStorage.setItem('baseTempo', baseTempo);
+      }
+      settings.signalThreshold = parseFloat(document.getElementById('signalThreshold').value) || 1.5;
+      settings.updateInterval = parseInt(document.getElementById('updateInterval').value) || 30;
+      settings.enableLearning = document.getElementById('enableLearning').value === 'true';
+      settings.showTestData = document.getElementById('showTestData').value === 'true';
+      settings.showVirtualBk = document.getElementById('showVirtualBk').value === 'true';
+      settings.showScenario = document.getElementById('showScenario').value === 'true';
+      settings.showRecommendedLine = document.getElementById('showRecommendedLine').value === 'true';
+      settings.showVerdict = document.getElementById('showVerdict').value === 'true';
+
+      localStorage.setItem('settings', JSON.stringify(settings));
+      document.getElementById('settingsStatus').textContent = '✅ Настройки сохранены!';
+      setTimeout(() => { document.getElementById('settingsStatus').textContent = ''; }, 2000);
+      if (timerInterval) { stopTimer();
+        startTimer(); }
+      updateAll();
+    }
+
+    function resetSettings() {
+      if (confirm('Сбросить все настройки по умолчанию?')) {
+        settings = { ...DEFAULT_SETTINGS };
+        baseTempo = 3.5;
+        bankroll = 0;
+        learningData = {
+          totalBets: 0,
+          wins: 0,
+          losses: 0,
+          tbWins: 0,
+          tbLosses: 0,
+          tmWins: 0,
+          tmLosses: 0,
+          thresholdOffset: 0,
+          baseOffset: 0,
+          adjustments: []
+        };
+        localStorage.setItem('baseTempo', baseTempo);
+        localStorage.setItem('bankroll', bankroll);
+        localStorage.setItem('settings', JSON.stringify(settings));
+        localStorage.setItem('learningData', JSON.stringify(learningData));
+        loadSettings();
+        document.getElementById('settingsStatus').textContent = '🔄 Настройки сброшены!';
+        setTimeout(() => { document.getElementById('settingsStatus').textContent = ''; }, 2000);
+        if (timerInterval) { stopTimer();
+          startTimer(); }
+        updateAll();
+      }
+    }
+
+    // ===== ОБУЧЕНИЕ =====
+    function updateLearning(bet, outcome) {
+      if (!settings.enableLearning) return;
+      const isWin = outcome === 'win';
+      const isTB = bet.advice && bet.advice.includes('ТБ');
+      const isTM = bet.advice && bet.advice.includes('ТМ');
+
+      learningData.totalBets++;
+      if (isWin) {
+        learningData.wins++;
+        if (isTB) learningData.tbWins++;
+        if (isTM) learningData.tmWins++;
+      } else {
+        learningData.losses++;
+        if (isTB) learningData.tbLosses++;
+        if (isTM) learningData.tmLosses++;
+      }
+
+      const totalTB = learningData.tbWins + learningData.tbLosses;
+      const totalTM = learningData.tmWins + learningData.tmLosses;
+      const tbRate = totalTB > 0 ? learningData.tbWins / totalTB : 0.5;
+      const tmRate = totalTM > 0 ? learningData.tmWins / totalTM : 0.5;
+
+      if (tbRate > 0.6 && totalTB > 3) {
+        learningData.thresholdOffset = Math.min(learningData.thresholdOffset + 0.05, 0.5);
+      } else if (tmRate > 0.6 && totalTM > 3) {
+        learningData.thresholdOffset = Math.max(learningData.thresholdOffset - 0.05, -0.5);
+      }
+
+      const totalWinRate = learningData.totalBets > 0 ? learningData.wins / learningData.totalBets : 0.5;
+      if (totalWinRate > 0.6 && learningData.totalBets > 5) {
+        learningData.baseOffset = Math.min(learningData.baseOffset + 0.05, 0.3);
+      } else if (totalWinRate < 0.4 && learningData.totalBets > 5) {
+        learningData.baseOffset = Math.max(learningData.baseOffset - 0.05, -0.3);
+      }
+
+      learningData.adjustments.push({
+        date: new Date().toLocaleString(),
+        outcome: outcome,
+        thresholdOffset: learningData.thresholdOffset,
+        baseOffset: learningData.baseOffset
+      });
+      if (learningData.adjustments.length > 50) learningData.adjustments.shift();
+
+      localStorage.setItem('learningData', JSON.stringify(learningData));
+      document.getElementById('fLearn').textContent = (learningData.thresholdOffset * 100).toFixed(0) + '%';
+    }
+
+    function getLearningAdjustment() {
+      return {
+        thresholdOffset: learningData.thresholdOffset || 0,
+        baseOffset: learningData.baseOffset || 0
+      };
+    }
+
+    // ===== САМООБУЧЕНИЕ =====
+    function updateBaseTempo(newScore) {
+      if (!settings.enableLearning) return;
+      allScores.push(newScore);
+      if (allScores.length > 100) allScores.shift();
+      const avg = allScores.reduce((a, b) => a + b, 0) / allScores.length;
+      const newBase = avg / 10;
+      baseTempo = baseTempo * 0.7 + newBase * 0.3;
+      localStorage.setItem('baseTempo', baseTempo);
+      localStorage.setItem('allScores', JSON.stringify(allScores));
+    }
+
+    function updateLearningFromOutcome(score, outcome) {
+      if (!settings.enableLearning) return;
+      historyOutcomes.push({ score, outcome });
+      if (historyOutcomes.length > 50) historyOutcomes.shift();
+      localStorage.setItem('historyOutcomes', JSON.stringify(historyOutcomes));
+    }
+
+    // ===== ТЕМА =====
+    function toggleTheme() {
+      document.body.classList.toggle('light');
+      document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '☀️' : '🌙';
+      localStorage.setItem('theme', document.body.classList.contains('light') ? 'light' : 'dark');
+    }
+    if (localStorage.getItem('theme') === 'light') {
+      document.body.classList.add('light');
+      document.getElementById('themeBtn').textContent = '☀️';
+    }
+
+    // ===== ТАЙМЕР =====
+    function startTimer() {
+      if (timerInterval) return;
+      updateCounter = 0;
+      const interval = settings.updateInterval || 30;
+      timerInterval = setInterval(() => {
+        secondsLeft = Math.max(0, secondsLeft - 1);
+        updateTimerDisplay();
+        updateCounter++;
+        if (updateCounter >= interval) {
+          updateCounter = 0;
+          updateAll();
+        }
+        if (secondsLeft <= 0) {
+          stopTimer();
+          alert('⏰ Четверть окончена!');
+        }
+      }, 1000);
+      updateAll();
+    }
+
+    function pauseTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    function resetTimer() {
+      stopTimer();
+      secondsLeft = 600;
+      updateCounter = 0;
+      updateTimerDisplay();
+      updateAll();
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(secondsLeft / 60);
+      const secs = secondsLeft % 60;
+      document.getElementById('timerDisplay').textContent =
+        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    // ===== РАБОТА С ДАННЫМИ =====
+    function getSegmentScores() {
+      const s0 = parseInt(document.getElementById('s0').value) || 0;
+      const s2 = parseInt(document.getElementById('s2').value) || 0;
+      const s4 = parseInt(document.getElementById('s4').value) || 0;
+      const s6 = parseInt(document.getElementById('s6').value) || 0;
+      const s8 = parseInt(document.getElementById('s8').value) || 0;
+      return [s0, s2, s4, s6, s8];
+    }
+
+    function getDiff() {
+      const val = parseInt(document.getElementById('diff').value);
+      return (isNaN(val) || val < 0) ? 0 : val;
+    }
+
+    function getPeriodLabel(period) {
+      const map = {
+        '1': '2-й четверти',
+        '2': '3-й четверти',
+        '3': '4-й четверти',
+        '4': '4-й четверти',
+        'half': '2-й половины',
+        'live': 'матча'
+      };
+      return map[period] || '2-й четверти';
+    }
+
+    function getPeriodMinutes(period) {
+      const map = {
+        '1': 10,
+        '2': 10,
+        '3': 10,
+        '4': 10,
+        'half': 20,
+        'live': 10
+      };
+      return map[period] || 10;
+    }
+
+    // ===== СОХРАНЕНИЕ ДАННЫХ =====
+    function saveSegments() {
+      const period = currentPeriod;
+      if (period === 'live') {
+        document.getElementById('saveStatus').textContent = '⚠️ Сохранение только для 1–4 и 2-я половина';
+        document.getElementById('saveStatus').style.color = '#f1c40f';
+        setTimeout(() => { document.getElementById('saveStatus').textContent = ''; }, 2000);
+        return;
+      }
+      const data = {
+        s0: document.getElementById('s0').value || '',
+        s2: document.getElementById('s2').value || '',
+        s4: document.getElementById('s4').value || '',
+        s6: document.getElementById('s6').value || '',
+        s8: document.getElementById('s8').value || '',
+        diff: document.getElementById('diff').value || ''
+      };
+      quarterData[period] = data;
+      localStorage.setItem('quarterData', JSON.stringify(quarterData));
+      updateSavedDots();
+      const label = period === 'half' ? '2-й половины' : period + '-й четверти';
+      document.getElementById('saveStatus').textContent = `✅ Данные для ${label} сохранены`;
+      document.getElementById('saveStatus').style.color = '#2ecc71';
+      setTimeout(() => { document.getElementById('saveStatus').textContent = ''; }, 2500);
+    }
+
+    function loadSegmentsForPeriod(period) {
+      const data = quarterData[period];
+      if (!data) return;
+      document.getElementById('s0').value = data.s0 || '';
+      document.getElementById('s2').value = data.s2 || '';
+      document.getElementById('s4').value = data.s4 || '';
+      document.getElementById('s6').value = data.s6 || '';
+      document.getElementById('s8').value = data.s8 || '';
+      document.getElementById('diff').value = data.diff || '';
+      updateTotalDisplay();
+    }
+
+    function clearCurrentSegment() {
+      const period = currentPeriod;
+      if (period === 'live') {
+        document.getElementById('saveStatus').textContent = '⚠️ Очистка только для 1–4 и 2-я половина';
+        document.getElementById('saveStatus').style.color = '#f1c40f';
+        setTimeout(() => { document.getElementById('saveStatus').textContent = ''; }, 2000);
+        return;
+      }
+      document.getElementById('s0').value = '';
+      document.getElementById('s2').value = '';
+      document.getElementById('s4').value = '';
+      document.getElementById('s6').value = '';
+      document.getElementById('s8').value = '';
+      document.getElementById('diff').value = '';
+      updateTotalDisplay();
+      updateAll();
+      document.getElementById('saveStatus').textContent = `🗑️ Поля очищены (данные в памяти остались)`;
+      document.getElementById('saveStatus').style.color = '#f1c40f';
+      setTimeout(() => { document.getElementById('saveStatus').textContent = ''; }, 2000);
+    }
+
+    function clearAllSegments() {
+      if (!confirm('Очистить ВСЁ? Это удалит все сохранённые данные по четвертям и очистит поля.')) return;
+      quarterData = {
+        '1': { s0: '', s2: '', s4: '', s6: '', s8: '', diff: '' },
+        '2': { s0: '', s2: '', s4: '', s6: '', s8: '', diff: '' },
+        '3': { s0: '', s2: '', s4: '', s6: '', s8: '', diff: '' },
+        '4': { s0: '', s2: '', s4: '', s6: '', s8: '', diff: '' },
+        'half': { s0: '', s2: '', s4: '', s6: '', s8: '', diff: '' },
+        'live': { s0: '', s2: '', s4: '', s6: '', s8: '', diff: '' }
+      };
+      localStorage.setItem('quarterData', JSON.stringify(quarterData));
+      document.getElementById('s0').value = '';
+      document.getElementById('s2').value = '';
+      document.getElementById('s4').value = '';
+      document.getElementById('s6').value = '';
+      document.getElementById('s8').value = '';
+      document.getElementById('diff').value = '';
+      updateSavedDots();
+      updateTotalDisplay();
+      updateAll();
+      document.getElementById('saveStatus').textContent = '🧹 Все данные полностью очищены (поля + память)';
+      document.getElementById('saveStatus').style.color = '#e74c3c';
+      setTimeout(() => { document.getElementById('saveStatus').textContent = ''; }, 2500);
+    }
+
+    function updateSavedDots() {
+      for (let i = 1; i <= 4; i++) {
+        const dot = document.getElementById('dot' + i);
+        const data = quarterData[i];
+        const hasData = data && (data.s0 || data.s2 || data.s4 || data.s6 || data.s8 || data.diff);
+        dot.classList.toggle('show', hasData);
+      }
+    }
+
+    function updateTotalDisplay() {
+      const segments = getSegmentScores();
+      const total = segments.reduce((a, b) => a + b, 0);
+      document.getElementById('totalScoreDisplay').textContent = total;
+    }
+
+    // ===== ДАННЫЕ ДЛЯ 2-Й ПОЛОВИНЫ =====
+    function getDataForHalf() {
+      const d1 = quarterData['1'];
+      const d2 = quarterData['2'];
+      const has1 = d1 && (d1.s0 || d1.s2 || d1.s4 || d1.s6 || d1.s8 || d1.diff);
+      const has2 = d2 && (d2.s0 || d2.s2 || d2.s4 || d2.s6 || d2.s8 || d2.diff);
+
+      if (!has1 && !has2) return null;
+
+      const s0 = (parseInt(d1.s0) || 0) + (parseInt(d2.s0) || 0);
+      const s2 = (parseInt(d1.s2) || 0) + (parseInt(d2.s2) || 0);
+      const s4 = (parseInt(d1.s4) || 0) + (parseInt(d2.s4) || 0);
+      const s6 = (parseInt(d1.s6) || 0) + (parseInt(d2.s6) || 0);
+      const s8 = (parseInt(d1.s8) || 0) + (parseInt(d2.s8) || 0);
+
+      let diff = 0;
+      let diffCount = 0;
+      if (d1.diff) { diff += parseInt(d1.diff);
+        diffCount++; }
+      if (d2.diff) { diff += parseInt(d2.diff);
+        diffCount++; }
+      if (diffCount > 0) diff = Math.round(diff / diffCount);
+
+      return { s0, s2, s4, s6, s8, diff };
+    }
+
+    // ===== ПОХОЖИЕ СТАВКИ =====
+    function findSimilarBets(score, diff, adviceType) {
+      const similar = bets.filter(b => {
+        const bScore = parseInt(b.score) || 0;
+        const bDiff = parseInt(b.diff) || 0;
+        const isTypeMatch = adviceType ? b.advice && b.advice.includes(adviceType) : true;
+        return isTypeMatch &&
+          Math.abs(bScore - score) < 10 &&
+          Math.abs(bDiff - diff) < 8 &&
+          b.outcome !== 'pending';
+      });
+      return similar;
+    }
+
+    function updateSimilarBetsDisplay(score, diff, adviceType) {
+      const similar = findSimilarBets(score, diff, adviceType);
+      const total = similar.length;
+      const wins = similar.filter(b => b.outcome === 'win').length;
+      const losses = similar.filter(b => b.outcome === 'loss').length;
+
+      const box = document.getElementById('similarBetsBox');
+      const display = document.getElementById('similarBetsDisplay');
+
+      if (total === 0) {
+        display.textContent = 'Нет похожих ставок';
+        box.style.borderLeftColor = '#888';
+      } else {
+        const rate = Math.round((wins / total) * 100);
+        display.textContent = `${wins} побед из ${total} (${rate}%)`;
+        if (rate >= 70) {
+          box.style.borderLeftColor = '#2ecc71';
+          display.style.color = '#2ecc71';
+        } else if (rate >= 40) {
+          box.style.borderLeftColor = '#f1c40f';
+          display.style.color = '#f1c40f';
+        } else {
+          box.style.borderLeftColor = '#e74c3c';
+          display.style.color = '#e74c3c';
+        }
+      }
+    }
+
+    // ===== ИТОГОВЫЙ ВЕРДИКТ =====
+    function updateVerdict() {
+      const box = document.getElementById('verdictBox');
+      const statusEl = document.getElementById('verdictStatus');
+      const subEl = document.getElementById('verdictSub');
+      const detailsEl = document.getElementById('verdictDetails');
+
+      const expectedTotal = parseInt(document.getElementById('totalValue').textContent) || 0;
+      const bkLine = parseFloat(document.getElementById('bkLine').value);
+
+      if (expectedTotal === 0) {
+        statusEl.textContent = '⏳ Ожидание данных';
+        statusEl.className = 'verdict-status yellow';
+        subEl.textContent = 'Введите данные для расчёта';
+        detailsEl.innerHTML =
+          `<span class="dot-yellow">Рек. линия: ⏳</span><span class="dot-yellow">Вирт. БК: ⏳</span><span class="dot-yellow">Сценарий: ⏳</span>`;
+        if (settings.showVerdict) {
+          box.style.display = 'block';
+        } else {
+          box.style.display = 'none';
+        }
+        return;
+      }
+
+      // Оценка каждого блока
+      let rlStatus = 'yellow',
+        bkStatus = 'yellow',
+        scStatus = 'yellow';
+      let rlText = '⏳',
+        bkText = '⏳',
+        scText = '⏳';
+
+      // 1. Рекомендуемая линия БК
+      if (!isNaN(bkLine) && bkLine > 0) {
+        const pessimistic = Math.round(expectedTotal * 0.85);
+        if (bkLine <= pessimistic) {
+          rlStatus = 'green';
+          rlText = '🟢 Безопасно';
+        } else if (bkLine <= expectedTotal) {
+          rlStatus = 'yellow';
+          rlText = '🟡 Умеренно';
+        } else {
+          rlStatus = 'red';
+          rlText = '🔴 Риск';
+        }
+      } else {
+        rlStatus = 'yellow';
+        rlText = '⏳ Нет данных';
+      }
+
+      // 2. Виртуальный букмекер
+      if (!isNaN(bkLine) && bkLine > 0) {
+        const diff = expectedTotal - bkLine;
+        if (diff > 0) {
+          bkStatus = 'green';
+          bkText = '🟢 БК занизил';
+        } else if (diff > -1.5) {
+          bkStatus = 'yellow';
+          bkText = '🟡 Линии близки';
+        } else {
+          bkStatus = 'red';
+          bkText = '🔴 БК завысил';
+        }
+      } else {
+        bkStatus = 'yellow';
+        bkText = '⏳ Нет данных';
+      }
+
+      // 3. Сценарный анализ
+      if (!isNaN(bkLine) && bkLine > 0) {
+        const pessimistic = Math.round(expectedTotal * 0.85);
+        if (pessimistic > bkLine) {
+          scStatus = 'green';
+          scText = '🟢 Выигрывает';
+        } else if (expectedTotal > bkLine) {
+          scStatus = 'yellow';
+          scText = '🟡 Риск';
+        } else {
+          scStatus = 'red';
+          scText = '🔴 Проигрывает';
+        }
+      } else {
+        scStatus = 'yellow';
+        scText = '⏳ Нет данных';
+      }
+
+      // Итоговый статус
+      const statuses = [rlStatus, bkStatus, scStatus];
+      const allGreen = statuses.every(s => s === 'green');
+      const anyRed = statuses.some(s => s === 'red');
+
+      let verdictText = '',
+        verdictClass = 'verdict-status';
+      let subText = '';
+
+      if (allGreen) {
+        verdictText = '✅ ВСЕ ЗЕЛЁНЫЕ — МОЖНО СТАВИТЬ!';
+        verdictClass += ' green';
+        subText = 'Все три блока подтверждают ставку. Уверенность: 98%';
+      } else if (anyRed) {
+        verdictText = '🔴 ЕСТЬ КРАСНЫЙ — ЛУЧШЕ ПРОПУСТИТЬ';
+        verdictClass += ' red';
+        subText = 'Один из блоков показывает риск. Уверенность: 40%';
+      } else {
+        verdictText = '🟡 ЕСТЬ ЖЁЛТЫЙ — БУДЬТЕ ОСТОРОЖНЫ';
+        verdictClass += ' yellow';
+        subText = 'Один из блоков не даёт чёткого сигнала. Уверенность: 65%';
+      }
+
+      statusEl.textContent = verdictText;
+      statusEl.className = verdictClass;
+      subEl.textContent = subText;
+
+      detailsEl.innerHTML = `
+        <span class="dot-${rlStatus}">Рек. линия: ${rlText}</span>
+        <span class="dot-${bkStatus}">Вирт. БК: ${bkText}</span>
+        <span class="dot-${scStatus}">Сценарий: ${scText}</span>
+      `;
+
+      const boxEl = document.getElementById('verdictBox');
+      if (settings.showVerdict) {
+        boxEl.style.display = 'block';
+      } else {
+        boxEl.style.display = 'none';
+      }
+    }
+
+    // ===== РЕКОМЕНДУЕМАЯ ЛИНИЯ БК =====
+    function updateRecommendedLine() {
+      const expectedTotal = parseInt(document.getElementById('totalValue').textContent) || 0;
+      const bkLine = parseFloat(document.getElementById('bkLine').value);
+
+      const rlValue = document.getElementById('rlValue');
+      const rlCurrent = document.getElementById('rlCurrent');
+      const rlStatus = document.getElementById('rlStatus');
+
+      if (expectedTotal === 0) {
+        rlValue.textContent = '--';
+        rlCurrent.textContent = '--';
+        rlStatus.textContent = '⏳ Введите данные для расчёта';
+        rlStatus.className = 'rl-status';
+        const box = document.getElementById('recommendedLineBox');
+        if (settings.showRecommendedLine) {
+          box.style.display = 'block';
+        } else {
+          box.style.display = 'none';
+        }
+        return;
+      }
+
+      const pessimistic = Math.round(expectedTotal * 0.85);
+      rlValue.textContent = `≤ ${pessimistic}`;
+      rlValue.className = 'value';
+
+      if (isNaN(bkLine) || bkLine <= 0) {
+        rlCurrent.textContent = 'не введена';
+        rlStatus.textContent = `📊 Для безопасной ставки ищите линию ≤ ${pessimistic}. Введите текущую линию БК для сравнения.`;
+        rlStatus.className = 'rl-status';
+        rlValue.classList.add('yellow');
+      } else {
+        rlCurrent.textContent = bkLine;
+        rlCurrent.className = 'value';
+
+        if (bkLine <= pessimistic) {
+          rlStatus.textContent =
+            `🟢 Отлично! Текущая линия (${bkLine}) ≤ ${pessimistic}. Ставка БЕЗОПАСНА даже при замедлении на 15%.`;
+          rlStatus.className = 'rl-status';
+          rlValue.classList.add('green');
+        } else if (bkLine <= expectedTotal) {
+          rlStatus.textContent =
+            `🟡 Текущая линия (${bkLine}) между рекомендуемой (${pessimistic}) и ожидаемым тоталом (${expectedTotal}). Риск УМЕРЕННЫЙ.`;
+          rlStatus.className = 'rl-status warning';
+          rlValue.classList.add('yellow');
+        } else {
+          rlStatus.textContent =
+            `🔴 Текущая линия (${bkLine}) ВЫШЕ ожидаемого тотала (${expectedTotal}). Риск ВЫСОКИЙ. Ищите линию ≤ ${pessimistic}.`;
+          rlStatus.className = 'rl-status danger';
+          rlValue.classList.add('red');
+        }
+      }
+
+      const box = document.getElementById('recommendedLineBox');
+      if (settings.showRecommendedLine) {
+        box.style.display = 'block';
+      } else {
+        box.style.display = 'none';
+      }
+    }
+
+    // ===== ВИРТУАЛЬНЫЙ БУКМЕКЕР =====
+    function updateVirtualBk() {
+      const bkLine = parseFloat(document.getElementById('bkLine').value);
+      const expectedTotal = parseInt(document.getElementById('totalValue').textContent) || 0;
+
+      const ourLineEl = document.getElementById('ourLine');
+      const bkLineDisplay = document.getElementById('bkLineDisplay');
+      const bkDiffDisplay = document.getElementById('bkDiffDisplay');
+      const bkMarginDisplay = document.getElementById('bkMarginDisplay');
+      const bkErrorDisplay = document.getElementById('bkErrorDisplay');
+      const bkComparison = document.getElementById('bkComparison');
+
+      if (expectedTotal === 0) {
+        ourLineEl.textContent = '--';
+        bkLineDisplay.textContent = '--';
+        bkDiffDisplay.textContent = '--';
+        bkMarginDisplay.textContent = '--';
+        bkErrorDisplay.textContent = '--';
+        bkComparison.innerHTML = '<div class="comp-text">⏳ Введите данные для расчёта</div>';
+        bkComparison.className = 'bk-comparison';
+        return;
+      }
+
+      const ourLine = expectedTotal;
+      ourLineEl.textContent = ourLine;
+
+      if (isNaN(bkLine) || bkLine <= 0) {
+        bkLineDisplay.textContent = 'не введена';
+        bkDiffDisplay.textContent = '--';
+        bkMarginDisplay.textContent = '--';
+        bkErrorDisplay.textContent = '--';
+        bkComparison.innerHTML = '<div class="comp-text">📈 Введите линию БК для сравнения</div>';
+        bkComparison.className = 'bk-comparison';
+        return;
+      }
+
+      bkLineDisplay.textContent = bkLine;
+
+      const diff = ourLine - bkLine;
+      const diffAbs = Math.abs(diff);
+      bkDiffDisplay.textContent = (diff > 0 ? '+' : '') + diff.toFixed(1) + ' очков';
+      bkDiffDisplay.className = 'value';
+      if (diffAbs < 1.5) {
+        bkDiffDisplay.classList.add('yellow');
+      } else if (diff > 0) {
+        bkDiffDisplay.classList.add('green');
+      } else {
+        bkDiffDisplay.classList.add('red');
+      }
+
+      const margin = (Math.abs(diff) / ourLine) * 100;
+      bkMarginDisplay.textContent = margin.toFixed(1) + '%';
+      bkMarginDisplay.className = 'value';
+      if (margin < 5) {
+        bkMarginDisplay.classList.add('green');
+      } else if (margin < 15) {
+        bkMarginDisplay.classList.add('yellow');
+      } else {
+        bkMarginDisplay.classList.add('red');
+      }
+
+      const errorIndex = Math.min((diffAbs / ourLine) * 100, 100);
+      bkErrorDisplay.textContent = errorIndex.toFixed(0) + '%';
+      bkErrorDisplay.className = 'value';
+      if (errorIndex < 10) {
+        bkErrorDisplay.classList.add('yellow');
+      } else if (diff > 0) {
+        bkErrorDisplay.classList.add('green');
+      } else {
+        bkErrorDisplay.classList.add('red');
+      }
+
+      let compClass = 'bk-comparison';
+      let compText = '';
+      if (diffAbs < 1.5) {
+        compClass += ' warning';
+        compText = `🟡 Линии близки (разница ${diff.toFixed(1)} очков). Букмекер почти не ошибся. Ставьте с осторожностью.`;
+      } else if (diff > 0) {
+        compClass += '';
+        compText =
+          `🟢 Букмекер <span class="highlight">занизил</span> линию на ${diff.toFixed(1)} очков (${errorIndex.toFixed(0)}%). Ожидаемый тотал ${ourLine}, а БК даёт ${bkLine}. <strong>Рекомендуем ТБ ${bkLine}</strong>`;
+      } else {
+        compClass += ' danger';
+        compText =
+          `🔴 Букмекер <span class="highlight">завысил</span> линию на ${diffAbs.toFixed(1)} очков (${errorIndex.toFixed(0)}%). Ожидаемый тотал ${ourLine}, а БК даёт ${bkLine}. <strong>Рекомендуем ТМ ${bkLine}</strong>`;
+      }
+
+      bkComparison.className = compClass;
+      bkComparison.innerHTML = `<div class="comp-text">${compText}</div>`;
+
+      const box = document.getElementById('virtualBkBox');
+      if (settings.showVirtualBk) {
+        box.style.display = 'block';
+      } else {
+        box.style.display = 'none';
+      }
+    }
+
+    // ===== СЦЕНАРНЫЙ АНАЛИЗ =====
+    function updateScenario() {
+      const expectedTotal = parseInt(document.getElementById('totalValue').textContent) || 0;
+      const bkLine = parseFloat(document.getElementById('bkLine').value);
+
+      const optimisticEl = document.getElementById('scenarioOptimistic');
+      const baseEl = document.getElementById('scenarioBase');
+      const pessimisticEl = document.getElementById('scenarioPessimistic');
+      const verdictEl = document.getElementById('scenarioVerdict');
+
+      if (expectedTotal === 0) {
+        optimisticEl.textContent = '--';
+        baseEl.textContent = '--';
+        pessimisticEl.textContent = '--';
+        verdictEl.textContent = '⏳ Введите данные для анализа';
+        verdictEl.className = 'scenario-verdict';
+        const box = document.getElementById('scenarioBox');
+        if (settings.showScenario) {
+          box.style.display = 'block';
+        } else {
+          box.style.display = 'none';
+        }
+        return;
+      }
+
+      const optimistic = Math.round(expectedTotal * 1.15);
+      const base = expectedTotal;
+      const pessimistic = Math.round(expectedTotal * 0.85);
+
+      optimisticEl.textContent = optimistic;
+      baseEl.textContent = base;
+      pessimisticEl.textContent = pessimistic;
+
+      let verdictText = '';
+      let verdictClass = 'scenario-verdict';
+
+      if (isNaN(bkLine) || bkLine <= 0) {
+        verdictText =
+          `📊 При текущем темпе ожидается ${base} очков. Оптимистичный: ${optimistic}, пессимистичный: ${pessimistic}. Введите линию БК для точного вывода.`;
+        verdictClass += '';
+      } else {
+        const pessDiff = pessimistic - bkLine;
+        const baseDiff = base - bkLine;
+        const optDiff = optimistic - bkLine;
+
+        if (pessDiff > 0) {
+          verdictText =
+            `🟢 Ставка ТБ ${bkLine} выигрывает даже при замедлении на 15% (${pessimistic} очков). Запас прочности: ${pessDiff.toFixed(1)} очка. ✅ БЕЗОПАСНО`;
+          verdictClass += '';
+        } else if (baseDiff > 0 && pessDiff <= 0) {
+          verdictText =
+            `🟡 Ставка ТБ ${bkLine} выигрывает при текущем темпе (${base} очков), но проигрывает при замедлении на 15% (${pessimistic} очков). Риск умеренный.`;
+          verdictClass += ' warning';
+        } else if (baseDiff <= 0) {
+          verdictText =
+            `🔴 Ставка ТБ ${bkLine} проигрывает даже при текущем темпе (${base} очков). Необходимо ускорение. ⚠️ ВЫСОКИЙ РИСК`;
+          verdictClass += ' danger';
+        } else {
+          verdictText =
+            `📊 При текущем темпе ожидается ${base} очков. Оптимистичный: ${optimistic}, пессимистичный: ${pessimistic}.`;
+          verdictClass += '';
+        }
+      }
+
+      verdictEl.textContent = verdictText;
+      verdictEl.className = verdictClass;
+
+      const box = document.getElementById('scenarioBox');
+      if (settings.showScenario) {
+        box.style.display = 'block';
+      } else {
+        box.style.display = 'none';
+      }
+    }
+
+    // ===== ПЕРИОД =====
+    function setPeriod(val, btn) {
+      currentPeriod = val;
+      document.querySelectorAll('.period-buttons button, .half-button-wrap button, .live-button-wrap button').forEach(b =>
+        b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      if (val === 'half') {
+        const halfData = getDataForHalf();
+        if (halfData) {
+          document.getElementById('s0').value = halfData.s0;
+          document.getElementById('s2').value = halfData.s2;
+          document.getElementById('s4').value = halfData.s4;
+          document.getElementById('s6').value = halfData.s6;
+          document.getElementById('s8').value = halfData.s8;
+          document.getElementById('diff').value = halfData.diff;
+          updateTotalDisplay();
+          updateAll();
+        } else {
+          document.getElementById('s0').value = '';
+          document.getElementById('s2').value = '';
+          document.getElementById('s4').value = '';
+          document.getElementById('s6').value = '';
+          document.getElementById('s8').value = '';
+          document.getElementById('diff').value = '';
+          updateTotalDisplay();
+          document.getElementById('adviceBox').textContent = '⏳ Введите данные для 1-й и 2-й четвертей';
+          document.getElementById('adviceBox').className = 'advice-box wait';
+        }
+      } else if (val !== 'live') {
+        loadSegmentsForPeriod(val);
+        updateTotalDisplay();
+        updateAll();
+      } else {
+        updateTotalDisplay();
+        updateAll();
+      }
+    }
+
+    // ===== ОСНОВНАЯ ЛОГИКА =====
+    function calculateAdvice() {
+      const segments = getSegmentScores();
+      const totalScore = segments.reduce((a, b) => a + b, 0);
+      const diff = getDiff();
+      const period = currentPeriod;
+      const periodMinutes = getPeriodMinutes(period);
+
+      if (totalScore === 0) {
+        return {
+          advice: '⏳ Введите очки',
+          cls: 'wait',
+          confidence: 0,
+          tempo: 0,
+          expectedTotal: 0,
+          trend: '--',
+          stability: '--',
+          signal: '--',
+          signalStrength: 0,
+          base: baseTempo,
+          segments: segments
+        };
+      }
+
+      let base = baseTempo;
+      if (settings.league !== 'custom') {
+        const preset = LEAGUE_PRESETS[settings.league] || LEAGUE_PRESETS.women;
+        base = preset.base;
+      }
+
+      const learn = getLearningAdjustment();
+      const adjustedBase = base + learn.baseOffset;
+      const adjustedThreshold = (settings.signalThreshold || 1.5) + learn.thresholdOffset;
+
+      const tempos = segments.map(s => s / 2);
+      const avgTempo = totalScore / 10;
+
+      const n = tempos.length;
+      let sumX = 0,
+        sumY = 0,
+        sumXY = 0,
+        sumX2 = 0;
+      for (let i = 0; i < n; i++) {
+        sumX += i;
+        sumY += tempos[i];
+        sumXY += i * tempos[i];
+        sumX2 += i * i;
+      }
+      const slope = (n * sumXY - sumX * sumY) / (n * sumX2 - sumX * sumX);
+      const trend = slope;
+
+      const meanTempo = sumY / n;
+      let sqDiff = 0;
+      for (let i = 0; i < n; i++) {
+        sqDiff += Math.pow(tempos[i] - meanTempo, 2);
+      }
+      const stdDev = Math.sqrt(sqDiff / n);
+
+      const signalStrength = (avgTempo - adjustedBase) / (Math.max(stdDev, 0.3));
+      const threshold = Math.max(adjustedThreshold, 0.5);
+
+      let advice = '',
+        cls = 'wait';
+
+      if (avgTempo > adjustedBase && signalStrength > threshold * 0.7) {
+        advice = 'ТБ';
+        cls = 'good';
+      } else if (avgTempo < adjustedBase && signalStrength < -threshold * 0.7) {
+        advice = 'ТМ';
+        cls = 'bad';
+      } else if (Math.abs(signalStrength) > threshold) {
+        advice = signalStrength > 0 ? 'ТБ' : 'ТМ';
+        cls = signalStrength > 0 ? 'good' : 'bad';
+      } else {
+        advice = '⏳ ЖДИ (сигнал слабый)';
+        cls = 'wait';
+      }
+
+      const periodLabel = getPeriodLabel(period);
+      if (cls !== 'wait') {
+        advice = `${advice} ${periodLabel}`;
+      }
+
+      let confidence = 50;
+      const stabilityScore = Math.max(0, 100 - stdDev * 20);
+      confidence += stabilityScore * 0.25;
+      const trendScore = Math.min(Math.abs(trend) * 30, 30);
+      confidence += trendScore * 0.5;
+      const devScore = Math.min(Math.abs(signalStrength) * 15, 30);
+      confidence += devScore * 0.5;
+
+      if (diff > 25) confidence -= 15;
+      else if (diff > 15) confidence -= 5;
+      else if (diff < 5) confidence += 5;
+
+      const bkLine = parseFloat(document.getElementById('bkLine').value);
+      if (!isNaN(bkLine) && bkLine > 0) {
+        const expected = Math.round(avgTempo * periodMinutes);
+        const bkDiff = Math.abs(expected - bkLine);
+        if (bkDiff > 3) confidence += 10;
+        else if (bkDiff > 1.5) confidence += 5;
+        else confidence -= 5;
+      }
+
+      if (learningData.totalBets > 5) {
+        const winRate = learningData.wins / learningData.totalBets;
+        if (winRate > 0.6) confidence += 5;
+        if (winRate > 0.7) confidence += 5;
+      }
+
+      confidence = Math.max(0, Math.min(100, Math.round(confidence)));
+
+      const expectedTotal = Math.round(avgTempo * periodMinutes);
+
+      let trendText = '--';
+      if (trend > 0.5) trendText = '🚀 Резкое ускорение';
+      else if (trend > 0.2) trendText = '📈 Ускорение';
+      else if (trend > -0.2) trendText = '➡️ Стабильно';
+      else if (trend > -0.5) trendText = '📉 Замедление';
+      else trendText = '🐌 Резкое замедление';
+
+      let stabilityText = '--';
+      if (stdDev < 0.5) stabilityText = '🟢 Высокая';
+      else if (stdDev < 1.0) stabilityText = '🟡 Средняя';
+      else stabilityText = '🔴 Низкая';
+
+      let signalText = '--';
+      if (Math.abs(signalStrength) > threshold * 1.5) signalText = '💪 Сильный';
+      else if (Math.abs(signalStrength) > threshold) signalText = '👍 Умеренный';
+      else signalText = '👎 Слабый';
+
+      lastAdvice = {
+        advice,
+        cls,
+        confidence,
+        tempo: avgTempo,
+        expectedTotal,
+        trend: trendText,
+        stability: stabilityText,
+        signal: signalText,
+        signalStrength,
+        base: adjustedBase,
+        segments,
+        tempos,
+        stdDev,
+        slope: trend,
+        diff,
+        threshold: threshold,
+        learningOffset: learn.thresholdOffset,
+        baseOffset: learn.baseOffset
+      };
+
+      const adviceType = cls !== 'wait' ? (advice.includes('ТБ') ? 'ТБ' : 'ТМ') : null;
+      updateSimilarBetsDisplay(totalScore, diff, adviceType);
+
+      return lastAdvice;
+    }
+
+    function updateAll() {
+      const segments = getSegmentScores();
+      const totalScore = segments.reduce((a, b) => a + b, 0);
+      document.getElementById('totalScoreDisplay').textContent = totalScore;
+
+      if (totalScore === 0) {
+        document.getElementById('forecastCurrent').textContent = '--';
+        document.getElementById('forecastNext').textContent = '--';
+        document.getElementById('forecastHalf').textContent = '--';
+        document.getElementById('forecastMatch').textContent = '--';
+        document.getElementById('totalValue').textContent = '--';
+        document.getElementById('totalComment').textContent = '';
+        document.getElementById('adviceBox').textContent = '⏳ Введите очки';
+        document.getElementById('adviceBox').className = 'advice-box wait';
+        document.getElementById('confidenceValue').textContent = '--%';
+        document.getElementById('confidenceFill').style.width = '0%';
+        document.getElementById('trendDisplay').textContent = '--';
+        document.getElementById('stabilityDisplay').textContent = '--';
+        document.getElementById('signalDisplay').textContent = '--';
+        document.getElementById('fBase').textContent = '--';
+        document.getElementById('fTempo').textContent = '--';
+        document.getElementById('fTrend').textContent = '--';
+        document.getElementById('fZ').textContent = '--';
+        document.getElementById('fLearn').textContent = '--';
+        document.getElementById('similarBetsDisplay').textContent = '--';
+        updateSaveButton();
+        updateVirtualBk();
+        updateScenario();
+        updateRecommendedLine();
+        updateVerdict();
+        return;
+      }
+
+      const result = calculateAdvice();
+      const tempo = result.tempo || 0;
+      const period = currentPeriod;
+      const periodMinutes = getPeriodMinutes(period);
+
+      const currentForecast = Math.round(tempo * 10);
+      const nextForecast = Math.round(tempo * 10);
+      const halfForecast = Math.round(tempo * 20);
+      const matchForecast = Math.round(tempo * 40);
+
+      document.getElementById('forecastCurrent').textContent = currentForecast;
+      document.getElementById('forecastNext').textContent = nextForecast;
+      document.getElementById('forecastHalf').textContent = halfForecast;
+      document.getElementById('forecastMatch').textContent = matchForecast;
+
+      const expectedTotal = Math.round(tempo * periodMinutes);
+      document.getElementById('totalValue').textContent = expectedTotal;
+
+      const bkLine = parseFloat(document.getElementById('bkLine').value);
+      const commentEl = document.getElementById('totalComment');
+      if (!isNaN(bkLine) && bkLine > 0) {
+        const diffBk = expectedTotal - bkLine;
+        if (Math.abs(diffBk) < 1.5) {
+          commentEl.textContent = '🟡 линия близка';
+          commentEl.className = 'comment yellow';
+        } else if (diffBk > 1.5) {
+          commentEl.textContent = '🟢 БК занижена → можно ТБ';
+          commentEl.className = 'comment green';
+        } else if (diffBk < -1.5) {
+          commentEl.textContent = '🔴 БК завышена → можно ТМ';
+          commentEl.className = 'comment red';
+        }
+      } else {
+        commentEl.textContent = 'введите линию БК';
+        commentEl.className = 'comment yellow';
+      }
+
+      const box = document.getElementById('adviceBox');
+      box.textContent = `📊 ${result.advice}`;
+      box.className = `advice-box ${result.cls}`;
+
+      const conf = result.confidence || 0;
+      document.getElementById('confidenceValue').textContent = conf + '%';
+      const fill = document.getElementById('confidenceFill');
+      fill.style.width = conf + '%';
+      fill.className = 'fill';
+      if (conf >= 70) fill.classList.add('good');
+      else if (conf >= 40) fill.classList.add('mid');
+      else fill.classList.add('bad');
+
+      document.getElementById('trendDisplay').textContent = result.trend || '--';
+      document.getElementById('stabilityDisplay').textContent = result.stability || '--';
+      document.getElementById('signalDisplay').textContent = result.signal || '--';
+
+      document.getElementById('fBase').textContent = result.base.toFixed(2);
+      document.getElementById('fTempo').textContent = result.tempo.toFixed(2);
+      document.getElementById('fTrend').textContent = result.slope ? result.slope.toFixed(2) : '--';
+      document.getElementById('fZ').textContent = result.signalStrength ? result.signalStrength.toFixed(2) : '--';
+      document.getElementById('fLearn').textContent = result.learningOffset ? (result.learningOffset * 100).toFixed(0) +
+        '%' : '0%';
+
+      updateSaveButton();
+      updateVirtualBk();
+      updateScenario();
+      updateRecommendedLine();
+      updateVerdict();
+    }
+
+    function updateSaveButton() {
+      const btn = document.getElementById('saveBtn');
+      const conf = parseInt(document.getElementById('confidenceValue').textContent) || 0;
+      if (conf < 40) {
+        btn.disabled = true;
+        btn.classList.add('disabled');
+        btn.textContent = '⛔ Слабый сигнал (нельзя сохранить)';
+      } else {
+        btn.disabled = false;
+        btn.classList.remove('disabled');
+        btn.textContent = '💾 Сохранить ставку';
+      }
+    }
+
+    function handleCalculate() {
+      const segments = getSegmentScores();
+      const totalScore = segments.reduce((a, b) => a + b, 0);
+      if (totalScore === 0) {
+        const btn = document.querySelector('.calc-btn');
+        btn.textContent = '⚠️ Введите очки!';
+        btn.className = 'calc-btn error';
+        setTimeout(() => {
+          btn.textContent = '⚡ Рассчитать';
+          btn.className = 'calc-btn';
+        }, 2000);
+        return;
+      }
+      updateBaseTempo(totalScore);
+      updateAll();
+      const btn = document.querySelector('.calc-btn');
+      btn.textContent = '✅ Рассчитано!';
+      btn.className = 'calc-btn calculated';
+      setTimeout(() => {
+        btn.textContent = '⚡ Рассчитать';
+        btn.className = 'calc-btn';
+      }, 1500);
+    }
+
+    // ===== ЧЕК-ЛИСТ =====
+    function openChecklist() {
+      const conf = parseInt(document.getElementById('confidenceValue').textContent) || 0;
+      if (conf < 40) {
+        alert('⛔ Индекс доверия ниже 40%. Ставка заблокирована.');
+        return;
+      }
+
+      const diff = getDiff();
+      const diffText = document.getElementById('chkDiffText');
+      if (diff >= 20) {
+        diffText.textContent = '>= 20 очков ⚠️';
+        diffText.style.color = '#e74c3c';
+      } else {
+        diffText.textContent = '< 20 очков ✅';
+        diffText.style.color = '#2ecc71';
+      }
+
+      const fivePercent = Math.round(bankroll * 0.05);
+      document.getElementById('chk5Percent').textContent = fivePercent > 0 ? `${fivePercent} ₽ (5% от ${bankroll} ₽)` :
+        'не задан банк';
+
+      document.getElementById('chk1').checked = false;
+      document.getElementById('chk2').checked = false;
+      document.getElementById('chk3').checked = false;
+      document.getElementById('chk4').checked = false;
+      document.getElementById('chk5').checked = false;
+
+      document.getElementById('checklistConfidence').textContent = conf + '%';
+      const summary = document.getElementById('checklistSummary');
+      if (conf >= 70) {
+        summary.className = 'checklist-summary';
+        document.getElementById('checklistConfidence').className = 'summary-value green';
+      } else if (conf >= 40) {
+        summary.className = 'checklist-summary warning';
+        document.getElementById('checklistConfidence').className = 'summary-value yellow';
+      } else {
+        summary.className = 'checklist-summary danger';
+        document.getElementById('checklistConfidence').className = 'summary-value red';
+      }
+
+      document.getElementById('checklistOverlay').classList.add('show');
+      updateChecklist();
+    }
+
+    function updateChecklist() {
+      const chk1 = document.getElementById('chk1').checked;
+      const chk2 = document.getElementById('chk2').checked;
+      const chk3 = document.getElementById('chk3').checked;
+      const chk4 = document.getElementById('chk4').checked;
+      const chk5 = document.getElementById('chk5').checked;
+      const allChecked = chk1 && chk2 && chk3 && chk4 && chk5;
+      document.getElementById('checklistConfirm').disabled = !allChecked;
+    }
+
+    function closeChecklist() {
+      document.getElementById('checklistOverlay').classList.remove('show');
+    }
+
+    function confirmChecklist() {
+      if (document.getElementById('checklistConfirm').disabled) return;
+      saveAdvice();
+      closeChecklist();
+    }
+
+    // ===== АНАЛИЗ =====
+    function showAnalysis(bet) {
+      pendingAnalysisBet = bet;
+      const result = calculateAdvice();
+
+      document.getElementById('analysisTempo').textContent = result ? result.tempo.toFixed(2) : '--';
+      document.getElementById('analysisTempoNorm').textContent = result && result.tempo > 3.5 ? 'выше нормы' :
+        'ниже нормы';
+
+      const diff = bet.diff || 0;
+      document.getElementById('analysisDiff').textContent = diff;
+
+      document.getElementById('analysisTrend').textContent = result ? result.trend : '--';
+      document.getElementById('analysisSignal').textContent = result ? result.signal : '--';
+
+      let reason = '';
+      let recommendation = '';
+
+      if (diff >= 20) {
+        reason = 'Слишком большая разница в счёте (> 20 очков). Команды начали «сушить» игру.';
+        recommendation = 'При разнице > 20 очков ставьте ТМ или пропускайте ставку.';
+      } else if (result && result.tempo < 2.5) {
+        reason = 'Очень низкий темп игры (< 2.5 очков в минуту). Команды играют медленно.';
+        recommendation = 'При низком темпе лучше ставить ТМ или ждать ускорения.';
+      } else if (result && result.tempo > 5.0) {
+        reason = 'Очень высокий темп (> 5.0 очков в минуту). Возможна усталость команд во 2-й половине.';
+        recommendation = 'При экстремально высоком темпе ставьте ТМ во 2-й половине.';
+      } else if (result && result.signal === 'Слабый') {
+        reason = 'Слабый сигнал. Алгоритм не был уверен в прогнозе.';
+        recommendation = 'Ставьте только при сильном сигнале (Индекс доверия > 70%).';
+      } else {
+        reason = 'Непредсказуемый фактор (травма, тактика тренера, удаление).';
+        recommendation = 'Всегда проверяйте составы перед ставкой.';
+      }
+
+      document.getElementById('analysisReason').textContent = reason;
+      document.getElementById('analysisRecommendation').textContent = recommendation;
+
+      document.getElementById('analysisOverlay').classList.add('show');
+    }
+
+    function closeAnalysis() {
+      document.getElementById('analysisOverlay').classList.remove('show');
+      pendingAnalysisBet = null;
+    }
+
+    // ===== СОХРАНИТЬ СТАВКУ =====
+    function saveAdvice() {
+      const segments = getSegmentScores();
+      const totalScore = segments.reduce((a, b) => a + b, 0);
+      if (totalScore === 0) {
+        alert('⚠️ Введите сумму очков');
+        return;
+      }
+      const result = calculateAdvice();
+      const advice = result.advice;
+      const diff = getDiff();
+      const match = document.getElementById('matchName').value || 'Матч';
+      const activeBtn = document.querySelector('.period-buttons button.active, .half-button-wrap button.active, .live-button-wrap button.active');
+      const periodLabel = activeBtn ? activeBtn.textContent.trim() : '2-я';
+      const bet = {
+        date: new Date().toLocaleString(),
+        match: match,
+        advice: advice,
+        score: totalScore,
+        diff: diff,
+        period: periodLabel,
+        tag: '',
+        odds: 1.85,
+        expectedTotal: document.getElementById('totalValue').textContent,
+        confidence: document.getElementById('confidenceValue').textContent,
+        trend: result.trend || '--',
+        stability: result.stability || '--',
+        signal: result.signal || '--',
+        signalStrength: result.signalStrength ? result.signalStrength.toFixed(2) : '--',
+        segments: segments.join('-'),
+        outcome: 'pending',
+        result: '⏳ Ожидание'
+      };
+      bets.push(bet);
+      localStorage.setItem('bets', JSON.stringify(bets));
+      renderAll();
+      document.getElementById('adviceBox').textContent = '✅ Сохранено!';
+      setTimeout(() => updateAll(), 1500);
+    }
+
+    // ===== РЕДАКТИРОВАНИЕ =====
+    function openEdit(index) {
+      editIndex = index;
+      const b = bets[index];
+      document.getElementById('editOutcome').value = b.outcome || 'pending';
+      document.getElementById('editTag').value = b.tag || '';
+      document.getElementById('editOdds').value = b.odds || 1.85;
+      document.getElementById('editModal').classList.add('show');
+    }
+
+    function closeEdit() {
+      document.getElementById('editModal').classList.remove('show');
+      editIndex = -1;
+    }
+
+    function saveEdit() {
+      if (editIndex < 0 || editIndex >= bets.length) return;
+      const b = bets[editIndex];
+      const outcome = document.getElementById('editOutcome').value;
+      const prevOutcome = b.outcome;
+
+      b.outcome = outcome;
+      b.tag = document.getElementById('editTag').value;
+      b.odds = parseFloat(document.getElementById('editOdds').value) || 1.85;
+      b.result = outcome === 'win' ? '✅ Выигрыш' : outcome === 'loss' ? '❌ Проигрыш' : '⏳ Ожидание';
+      localStorage.setItem('bets', JSON.stringify(bets));
+
+      if (outcome === 'win' || outcome === 'loss') {
+        const score = parseInt(b.score) || 0;
+        updateLearningFromOutcome(score, outcome);
+        updateLearning(b, outcome);
+
+        if (outcome === 'loss' && prevOutcome !== 'loss') {
+          closeEdit();
+          renderAll();
+          showAnalysis(b);
+          return;
+        }
+      }
+
+      closeEdit();
+      renderAll();
+    }
+
+    // ===== ФИЛЬТРЫ =====
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('#historyFilters button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderHistory();
+    }
+
+    // ===== ОТРИСОВКА =====
+    function renderAll() {
+      renderHistory();
+      renderStats();
+      renderChart();
+    }
+
+    function renderHistory() {
+      const list = document.getElementById('historyList');
+      let filtered = bets;
+      if (currentFilter === 'win') filtered = bets.filter(b => b.outcome === 'win');
+      else if (currentFilter === 'loss') filtered = bets.filter(b => b.outcome === 'loss');
+      else if (currentFilter === 'pending') filtered = bets.filter(b => b.outcome === 'pending');
+      else if (currentFilter === 'tb') filtered = bets.filter(b => b.advice.includes('ТБ'));
+      else if (currentFilter === 'tm') filtered = bets.filter(b => b.advice.includes('ТМ'));
+      if (filtered.length === 0) {
+        list.innerHTML = '<div class="text-muted text-center" style="padding:20px 0;">Нет ставок</div>';
+        return;
+      }
+      list.innerHTML = filtered.slice().reverse().map((b, idx) => {
+        const realIndex = bets.length - 1 - idx;
+        const outcomeClass = b.outcome === 'win' ? 'win' : b.outcome === 'loss' ? 'loss' : 'pending';
+        const emoji = b.outcome === 'win' ? '✅' : b.outcome === 'loss' ? '❌' : '⏳';
+        const conf = b.confidence || '--';
+        return `<div class="history-item" onclick="openEdit(${realIndex})">
+                    <div class="left">
+                        <span>${b.advice} ${b.tag ? '<span class="tag">'+b.tag+'</span>' : ''}</span>
+                        <span class="date">${b.date} — ${b.match} (${conf}%)</span>
+                    </div>
+                    <div class="right">
+                        <span class="${outcomeClass}">${emoji} ${b.result}</span>
+                    </div>
+                </div>`;
+      }).join('');
+    }
+
+    function renderStats() {
+      const total = bets.length;
+      const wins = bets.filter(b => b.outcome === 'win').length;
+      const losses = bets.filter(b => b.outcome === 'loss').length;
+      const winRate = total > 0 ? Math.round((wins / (wins + losses)) * 100) : 0;
+      const balance = wins - losses;
+      let profit = 0;
+      bets.forEach(b => {
+        if (b.outcome === 'win') profit += (b.odds || 1.85) - 1;
+        else if (b.outcome === 'loss') profit -= 1;
+      });
+      const roi = total > 0 ? Math.round((profit / total) * 100) : 0;
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statWinRate').textContent = (wins + losses) > 0 ? winRate + '%' : '0%';
+      document.getElementById('statBalance').textContent = balance;
+      document.getElementById('statROI').textContent = roi + '%';
+      const best = bets.filter(b => b.outcome === 'win');
+      document.getElementById('statBest').textContent = best.length > 0 ? best[best.length - 1].advice : '-';
+      const quarters = {};
+      bets.forEach(b => {
+        const q = b.period || 'unknown';
+        if (!quarters[q]) quarters[q] = { wins: 0, total: 0 };
+        quarters[q].total++;
+        if (b.outcome === 'win') quarters[q].wins++;
+      });
+      let bestQ = '-',
+        bestRate = 0;
+      for (const [q, data] of Object.entries(quarters)) {
+        const rate = data.total > 0 ? (data.wins / data.total) * 100 : 0;
+        if (rate > bestRate && data.total >= 2) { bestRate = rate;
+          bestQ = q; }
+      }
+      document.getElementById('statBestQuarter').textContent = bestQ !== '-' ? `${bestQ} (${Math.round(bestRate)}%)` :
+        '-';
+    }
+
+    function renderChart() {
+      const chart = document.getElementById('chartBars');
+      const last20 = bets.slice(-20);
+      let bal = 0;
+      const data = [];
+      last20.forEach(b => {
+        if (b.outcome === 'win') bal++;
+        else if (b.outcome === 'loss') bal--;
+        data.push(bal);
+      });
+      if (data.length === 0) {
+        chart.innerHTML = '<span style="color:#555;font-size:12px;margin:auto;">Нет данных</span>';
+        return;
+      }
+      const max = Math.max(1, ...data.map(Math.abs));
+      chart.innerHTML = data.map(v => {
+        const h = Math.max(4, (Math.abs(v) / max) * 44);
+        return `<div class="bar ${v < 0 ? 'loss' : ''}" style="height:${h}px;"></div>`;
+      }).join('');
+    }
+
+    // ===== СВАЙПЫ =====
+    let touchStartX = 0;
+    let currentScreen = 0;
+    const dots = document.querySelectorAll('.dot');
+    const container = document.getElementById('screensContainer');
+
+    container.addEventListener('touchstart', function(e) {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    container.addEventListener('touchend', function(e) {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) < 40) return;
+      if (diff > 0 && currentScreen < 3) currentScreen++;
+      else if (diff < 0 && currentScreen > 0) currentScreen--;
+      else return;
+      goToScreen(currentScreen);
+    }, { passive: true });
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', function() {
+        currentScreen = index;
+        goToScreen(currentScreen);
+      });
+    });
+
+    function goToScreen(index) {
+      const container = document.getElementById('screensContainer');
+      container.scrollTo({ left: index * window.innerWidth, behavior: 'smooth' });
+      dots.forEach((d, i) => { d.classList.toggle('active', i === index); });
+    }
+
+    container.addEventListener('scroll', function() {
+      const index = Math.round(this.scrollLeft / window.innerWidth);
+      if (index !== currentScreen && index >= 0 && index < 4) {
+        currentScreen = index;
+        dots.forEach((d, i) => { d.classList.toggle('active', i === index); });
+      }
+    }, { passive: true });
+
+    // ===== ЭКСПОРТ / ИМПОРТ =====
+    function exportData() {
+      const data = {
+        bets: bets,
+        quarterData: quarterData,
+        allScores: allScores,
+        historyOutcomes: historyOutcomes,
+        baseTempo: baseTempo,
+        bankroll: bankroll,
+        settings: settings,
+        learningData: learningData
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `totals_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (data.bets) bets = data.bets;
+          if (data.quarterData) quarterData = data.quarterData;
+          if (data.allScores) allScores = data.allScores;
+          if (data.historyOutcomes) historyOutcomes = data.historyOutcomes;
+          if (data.baseTempo) baseTempo = data.baseTempo;
+          if (data.bankroll) bankroll = data.bankroll;
+          if (data.settings) settings = data.settings;
+          if (data.learningData) learningData = data.learningData;
+
+          localStorage.setItem('bets', JSON.stringify(bets));
+          localStorage.setItem('quarterData', JSON.stringify(quarterData));
+          localStorage.setItem('allScores', JSON.stringify(allScores));
+          localStorage.setItem('historyOutcomes', JSON.stringify(historyOutcomes));
+          localStorage.setItem('baseTempo', baseTempo);
+          localStorage.setItem('bankroll', bankroll);
+          localStorage.setItem('settings', JSON.stringify(settings));
+          localStorage.setItem('learningData', JSON.stringify(learningData));
+
+          loadSettings();
+          updateSavedDots();
+          renderAll();
+          alert('✅ Данные импортированы!');
+        } catch { alert('❌ Ошибка чтения'); }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function clearHistory() {
+      if (confirm('Удалить всю историю ставок?')) {
+        bets = [];
+        localStorage.setItem('bets', JSON.stringify(bets));
+        renderAll();
+      }
+    }
+
+    function resetAll() {
+      if (confirm('Сбросить все данные включая историю и обучение?')) {
+        bets = [];
+        allScores = [];
+        historyOutcomes = [];
+        baseTempo = 3.5;
+        bankroll = 0;
+        learningData = {
+          totalBets: 0,
+          wins: 0,
+          losses: 0,
+          tbWins: 0,
+          tbLosses: 0,
+          tmWins: 0,
+          tmLosses: 0,
+          thresholdOffset: 0,
+          baseOffset: 0,
+          adjustments: []
+        };
+        quarterData = {
+          '1': { s0: '', s2: '', s4: '', s6: '', s8: '', diff: '' },
+          '2': { s0: '', s2: '', s4: '', s6: '', s8: '', diff: '' },
+          '3': { s0: '', s2: '', s4: '', s6: '', s8: '', diff: '' },
+          '4': { s0: '', s2: '', s4: '', s6: '', s8: '', diff: '' },
+          'half': { s0: '', s2: '', s4: '', s6: '', s8: '', diff: '' },
+          'live': { s0: '', s2: '', s4: '', s6: '', s8: '', diff: '' }
+        };
+        localStorage.setItem('bets', JSON.stringify(bets));
+        localStorage.setItem('allScores', JSON.stringify(allScores));
+        localStorage.setItem('historyOutcomes', JSON.stringify(historyOutcomes));
+        localStorage.setItem('baseTempo', baseTempo);
+        localStorage.setItem('bankroll', bankroll);
+        localStorage.setItem('quarterData', JSON.stringify(quarterData));
+        localStorage.setItem('learningData', JSON.stringify(learningData));
+        resetTimer();
+        updateSavedDots();
+        renderAll();
+        alert('✅ Все данные сброшены');
+      }
+    }
+
+    // ===== ИНИЦИАЛИЗАЦИЯ =====
+    loadSettings();
+    updateSavedDots();
+
+    const hasRun = localStorage.getItem('hasRun');
+    if (!hasRun && settings.showTestData) {
+      document.getElementById('s0').value = 6;
+      document.getElementById('s2').value = 4;
+      document.getElementById('s4').value = 8;
+      document.getElementById('s6').value = 10;
+      document.getElementById('s8').value = 5;
+      document.getElementById('diff').value = 14;
+      localStorage.setItem('hasRun', 'true');
+    } else if (!hasRun && !settings.showTestData) {
+      localStorage.setItem('hasRun', 'true');
+    }
+
+    loadSegmentsForPeriod('2');
+    renderAll();
+    resetTimer();
+
+    document.querySelectorAll('#s0, #s2, #s4, #s6, #s8, #diff').forEach(el => {
+      el.addEventListener('input', function() {
+        updateTotalDisplay();
+        updateAll();
+      });
+    });
+    document.getElementById('bkLine').addEventListener('input', function() {
+      updateAll();
+    });
+    document.getElementById('signalThreshold').addEventListener('input', function() {
+      document.getElementById('signalThresholdValue').textContent = this.value;
+    });
+    document.getElementById('league').addEventListener('change', function() {
+      const preset = LEAGUE_PRESETS[this.value] || LEAGUE_PRESETS.women;
+      if (this.value !== 'custom') {
+        document.getElementById('baseTempo').value = preset.base.toFixed(1);
+        document.getElementById('signalThreshold').value = preset.threshold;
+        document.getElementById('signalThresholdValue').textContent = preset.threshold.toFixed(1);
+      }
+    });
+    document.querySelectorAll('.period-buttons button, .half-button-wrap button, .live-button-wrap button').forEach(btn => {
+      btn.addEventListener('click', function() {
+        setPeriod(this.dataset.period, this);
+      });
+    });
+  </script>
+</body>
+</html>
